@@ -1,0 +1,1 @@
+import{a as o,t as s}from"../chunks/disclose-version.DUPBFJ4v.js";import{p,a as i,b as c,c as l,r as n}from"../chunks/runtime.DfpTLuYT.js";import{s as m}from"../chunks/snippet.BQvu9dZX.js";var d=s('<article class="svelte-1er77a2"><!></article>');function h(t,r){p(r,!0);var a=d(),e=l(a);m(e,()=>r.children??c),n(a),o(t,a),i()}export{h as component};
