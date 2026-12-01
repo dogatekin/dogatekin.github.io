@@ -1,5 +1,5 @@
 ---
-title: Actually Good Mobile Games
+title: Actually good mobile games
 ---
 
 <svelte:head>

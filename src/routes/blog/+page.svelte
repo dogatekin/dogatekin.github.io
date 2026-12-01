@@ -10,7 +10,7 @@
 <h1>Blog</h1>
 
 <Post
-	title="4-Layer-Deep Acting"
+	title="4-layer-deep acting"
 	link="{base}/blog/4-layer-deep-acting"
 	desc="Acting as a character who is acting as a character who is acting as a character who is acting as a character."
 	tags={['Games', 'Movies']}
@@ -18,7 +18,15 @@
 />
 
 <Post
-	title="Learning JAX by Implementing a Simple Language Model"
+	title="Critique of a frustrating puzzle in Solvimus"
+	link="{base}/blog/solvimus-grey-spectrum-critique"
+	desc="Continuing my series of diving into game design analysis whenever a game sufficiently frustrates me."
+	tags={['Games', 'Game Design']}
+	date="17 December 2025"
+/>
+
+<Post
+	title="Learning JAX by implementing a simple language model"
 	link="{base}/blog/makemore-jax"
 	desc="Re-implementing makemore, Andrej Karpathy's simple implementation of a language model, in JAX."
 	tags={['Machine Learning', 'Python']}
@@ -35,7 +43,7 @@ with code."
 />
 
 <Post
-	title="Actually Good Mobile Games"
+	title="Actually good mobile games"
 	link="{base}/blog/good-mobile-games"
 	desc="Great games that I think stand out among the growing number of disappointing mobile titles."
 	tags={['Games', 'Recommendations']}

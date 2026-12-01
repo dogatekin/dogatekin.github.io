@@ -1,5 +1,5 @@
 ---
-title: Learning JAX by Implementing a Simple Language Model
+title: Learning JAX by implementing a simple language model
 date: '2023-04-25'
 ---
 
@@ -17,9 +17,7 @@ date: '2023-04-25'
 </script>
 
 <svelte:head>
-
     <title>Doga Tekin on Learning JAX</title>
-
 </svelte:head>
 
 # {title}

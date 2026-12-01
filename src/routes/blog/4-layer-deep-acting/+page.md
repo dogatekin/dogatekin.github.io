@@ -1,5 +1,5 @@
 ---
-title: 4-Layer-Deep Acting
+title: 4-layer-deep acting
 date: '2026-07-19'
 ---
 

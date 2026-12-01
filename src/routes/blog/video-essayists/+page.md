@@ -4,24 +4,12 @@ date: '2023-10-10'
 ---
 
 <svelte:head>
-
     <title>Doga Tekin on Video Essayists</title>
-
 </svelte:head>
 
 # {title}
 
 I spend a substantial amount of my time online watching video essays on YouTube. These are some of my favorite essayists and a few recommendations from each one's catalogue.
-
-## Jacob Geller
-
-Jacob has an unparalleled skill in making profound connections between seemingly disconnected concepts. His videos bring together real events, games, movies, politics, architecture, art and more to both give you things to think about, and to give you goosebumps with sharp writing and editing.
-
-#### Recommendations
-
-- [Games, Schools, and Worlds Designed for Violence](https://www.youtube.com/watch?v=usSfgHGEGxQ)
-- [Does Call of Duty Believe In Anything?](https://www.youtube.com/watch?v=FtCV421T52s)
-- [Why Do Horror Games Sound So Beautiful](https://www.youtube.com/watch?v=6aFfN4HtjEc)
 
 ## Action Button
 
