@@ -1,0 +1,156 @@
+---
+title: Decoding a cryptogram I found next to a Zürich tram stop
+date: '2026-12-31'
+---
+
+<svelte:head>
+    <title>Decoding Cryptograms</title>
+</svelte:head>
+
+<script>
+    import Quote from '$lib/Quote.svelte';
+    import panel1 from './assets/1.webp';
+    import panel2 from './assets/2.webp';
+    import panel3 from './assets/3.webp';
+    import panel4 from './assets/4.webp';
+    import panel5 from './assets/5.webp';
+    import panel6 from './assets/6.webp';
+
+    const panels = [panel1, panel2, panel3, panel4, panel5, panel6];
+</script>
+
+# {title}
+
+If you ever find yourself at the Höschgasse tram stop in Zürich ([Google Street View link](https://maps.app.goo.gl/zdNsQf8ge4PMLmuo8)), you might notice some strange symbols inside the office building next to you.
+
+<figure>
+    <img src="./assets/hoschgasse.png" alt="Höschgasse Street View"/>
+    <figcaption>The strange symbols in question, courtesy of Google Street View.</figcaption>
+</figure>
+
+If you then spend some time looking at these symbols, like I did, you might notice:
+- the symbols are grouped into chunks of a few symbols at a time like words,
+- many symbols are repeated across the text, as letters would,
+- and there are even punctuation marks scattered around.
+
+This makes it very likely that we are looking at a [cryptogram](https://en.wikipedia.org/wiki/Cryptogram), a type of puzzle where some originally readable text (called the *plaintext*) is encrypted via various methods to obtain a seemingly unreadable version of it (called the *ciphertext*).
+
+I want to walk you through my journey of decoding it and uncovering the original text, which will also reveal the artist behind it and how it came to be installed in this office building.
+
+If you instead want to try your hand at cracking it yourself, you can find the pictures of the 6 panels below, before the spoilers start!
+
+## The panels
+
+<div class="carousel">
+    {#each panels as src, i}
+        <figure>
+            <img {src} alt="Panel {i + 1}" loading="lazy"/>
+            <figcaption>Panel {i + 1}</figcaption>
+        </figure>
+    {/each}
+</div>
+
+Sorry about the glares and reflections, these are the best photos I could take on the day!
+
+## First observations
+
+### Reading direction
+
+On every panel, the text is right-justified. The punctuation spacing seemingly also indicates a right-to-left reading order. 
+
+On closer inspection, you can notice that the symbols are 3D cutouts from the panels, implying they would also be visible from inside the building. So it might be written left-to-right for viewers inside the building, we are just looking at it flipped!
+
+I assumed this was the case, as left-to-right writing is much more common. Under this assumption, Panel 6 is the start and Panel 1 is the end.
+
+### Word lengths
+
+If you focus on, e.g., the first panel, you'll see a lot of long words and not many short ones. This might give us hints about the language of the original text. For example, it made me think English is not very likely.
+
+### Mysterious vertical bars |
+
+On all panels except the first, there are thin vertical bars without scattered around. These don't have wiggly lines like the other symbols.
+
+They don't seem to be punctuation, as we already have those. They also don't seem to act as line breaks or paragraph endings, as we can see emtpy lines serving that purpose on several panels.
+
+This remained a mystery for me until I cracked the whole thing, but maybe you can already start guessing what they represent?
+
+## Transcribing the symbols
+
+One can only get so far looking at wiggly lines on a photograph. What we really need to make progress is a transcription of the symbols into an alphabet we can play with.
+
+This will unlock many avenues for us, such as:
+
+ - counting how many unique symbols there are,
+- counting how often each symbol appears (a.k.a. frequency analysis),
+- checking if there are words or phrases that repeat,
+
+and more!
+
+Let's stare at a few symbols together and come up with a way to transcribe them:
+
+![A couple words](./assets/couple-words.png)
+
+There are two ways to "see" each symbol:
+
+1. two differently-sized L-shaped black polygons "facing" each other,
+2. or some white line segments "on top of" what would normally be a black rectangle.
+
+To me it's easier to see each symbol as a path of white line segments on top of a black rectangle canvas. Here is what I notice:
+
+- each symbol consists of two horizontal line segments at different heights (always at different heights!) connected by a vertical line segment,
+- there seem to be four distinct height levels for those horizontal lines,
+- each symbol also has a thicker vertical line segment coming down or up from one of the four corners of the rectangle.
+
+Here is the same image with the four height levels annotated:
+
+![A couple words annotated](./assets/couple-words-annotated.png)
+
+Using these observations, we can uniquely identify each symbol by three pieces of information: its left height, its right height, and the corner with the thick line.
+
+If we zoom in on the first symbol of the second word:
+
+<img src="./assets/image.png" alt="One symbol" width="400"/>
+
+So I would transcribe this symbol as D42.
+
+## New observations unlocked
+
+### Number of potential symbols
+
+There are four corners, four potential heights for the left side, and for each left height there are three potential heights for the right side (since they can't be the same).
+
+This gives us 4 x 4 x 3 = 48 potential symbols, so more than enough to cover many human alphabets.
+
+### Repeated words
+
+I started by transcribing some small 3-symbol words from various panels to see if I could find repeated words.
+
+<style>
+    .carousel {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.5rem;
+    }
+
+    .carousel figure {
+        flex: 0 0 85%;
+        margin: 0;
+        scroll-snap-align: center;
+    }
+
+    .carousel img {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 6px;
+    }
+
+    @media (min-width: 768px) {
+        .carousel figure {
+            flex-basis: 72%;
+            scroll-snap-align: start;
+        }
+    }
+</style>
