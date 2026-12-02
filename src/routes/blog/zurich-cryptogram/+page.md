@@ -80,7 +80,7 @@ One can only get so far looking at wiggly lines on a photograph. What we really 
 
 This will unlock many avenues for us, such as:
 
- - counting how many unique symbols there are,
+- counting how many unique symbols there are,
 - counting how often each symbol appears (a.k.a. frequency analysis),
 - checking if there are words or phrases that repeat,
 
@@ -148,12 +148,26 @@ D21 D12 C31 C21 C24 D21 A31 D23 C43 A32 C24 B31 A31 D12
 C31 D12 D21 D23 D21 A12 - C13 A42 D12 - D21 C23 D23 D21 C13
 A12 A42 A12 A31 A42 - A32 C31 B21 C23 C31 D13 D13 D42 - D42 A32 D21 A32
 . A31 D42 D31 A42 A31 - A12 A42 A32 D21 D42 D31
-
+&nbsp;
 A13 B21 C13 C13 - C31 C23 C31 C13 C43 D32 - C43 C23 C23 D21
 </pre>
 </div>
 
 I know it doesn't look much better than the photo, but having the entire page transcribed and on a computer lets us start experimenting with decryption attempts!
+
+## Interactive decryption
+
+## Computational decryption
+
+### Simulated annealing with quadgram scoring
+
+### Attempt 1: German
+
+### Attempt 2: Latin
+
+## So what does it say?
+
+## Closing thoughts
 
 <style>
     .carousel {
