@@ -125,6 +125,36 @@ This gives us 4 x 4 x 3 = 48 potential symbols, so more than enough to cover man
 
 I started by transcribing some small 3-symbol words from various panels to see if I could find repeated words.
 
+I was happy to see that several of them appear multiple times, such as (C23 C43 C23), (D12 D42 C23), and (A32 A12 D42) each appearing at least 4 times.
+
+Why does this matter? Because it's a good indication that we might be looking at a simple [substitution cipher](https://en.wikipedia.org/wiki/Substitution_cipher), where each letter in the plaintext was substituted with a single symbol, and this letter-symbol mapping was kept fixed throughout the encryption. This makes our job easier!
+
+## Panel 1 transcribed
+
+With some help from my brother, I manually transcribed all the symbols on Panel 1. This is how that looks (spaces represented by hyphens):
+
+<div class="transcript">
+<pre>
+C31 C23 D21 D31 C42 D21 - A32 D42 - C31 C23 D21 A13 C42 C31 A12
+A12 C31 A31 A42 C31 - C13 A42 C31 A12 C23 D42 D12 C31 A31 A42 A32
+A42 A12 A12 A42 C31 - C13 A42 A31 C43 A32 C42 A42 A12 C23 C43 D12
+A12 D21 A12 C43 C42 A42 D31 D21 D13 - A12 D21 C42 C42 C31
+C31 D32 C23 A42 C13 - A31 C43 A42 A32 A32 D21 A42 A21
+. C24 - C43 C13 C31 A31 C24 - B21 D42 - A12 D42 A32 D21 A32 D42 D21
+D21 A32 D42 C13 - A12 C31 C23 C43 A12 D21 C23 - C31 C31 D32 C31 A13 C43
+C43 A31 D31 C31 C42 - C23 C43 D42 A12 C43 C21 C24 A31 C43 C13
+D21 A31 A42 A32 C24 C31 A31 D12 A12 - A12 C23 D42 C31 A31 A42 D21 C21
+D21 D12 C31 C21 C24 D21 A31 D23 C43 A32 C24 B31 A31 D12
+C31 D12 D21 D23 D21 A12 - C13 A42 D12 - D21 C23 D23 D21 C13
+A12 A42 A12 A31 A42 - A32 C31 B21 C23 C31 D13 D13 D42 - D42 A32 D21 A32
+. A31 D42 D31 A42 A31 - A12 A42 A32 D21 D42 D31
+
+A13 B21 C13 C13 - C31 C23 C31 C13 C43 D32 - C43 C23 C23 D21
+</pre>
+</div>
+
+I know it doesn't look much better than the photo, but having the entire page transcribed and on a computer lets us start experimenting with decryption attempts!
+
 <style>
     .carousel {
         display: flex;
@@ -152,5 +182,24 @@ I started by transcribing some small 3-symbol words from various panels to see i
             flex-basis: 72%;
             scroll-snap-align: start;
         }
+    }
+
+    /* Scrolls sideways if the lines don't fit (e.g. on phones). */
+    .transcript {
+        overflow-x: auto;
+        margin: 2rem 0;
+    }
+
+    /* As wide as the longest line, centred, lines aligned to the right. */
+    .transcript pre {
+        width: fit-content;
+        margin: 0 auto;
+        text-align: right;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 15px;
+        line-height: 1.6;
+        /* Stop mobile browsers from auto-enlarging this text. */
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
     }
 </style>
