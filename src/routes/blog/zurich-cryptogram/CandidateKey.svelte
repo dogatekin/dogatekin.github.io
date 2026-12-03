@@ -1,34 +1,28 @@
 <script>
-	import Glyph from './Glyph.svelte';
-	import { PANEL_1 } from './panel1.js';
-
-	// Every distinct symbol on the panel, in code order.
-	const symbols = [...new Set(PANEL_1.match(/[A-D][1-4][1-4]/g))].sort();
-
-	const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+	import KeyGrid from './KeyGrid.svelte';
+	import { SYMBOLS, ALPHABET, EXAMPLE_KEY, FLY_MS } from './panel1.js';
 
 	// A fixed example to start with (the same on every page load), then random ones on demand.
-	let letters = $state([...'MXRAKOTZLFBWHUESGJVNCP']);
+	let letters = $state([...EXAMPLE_KEY]);
+
+	// Ignore clicks while letters are still flying from the last shuffle.
+	let busy = false;
 
 	function shuffle() {
+		if (busy) return;
+		busy = true;
+		setTimeout(() => (busy = false), FLY_MS + 50);
 		const pool = [...ALPHABET];
 		for (let i = pool.length - 1; i > 0; i--) {
 			const j = Math.floor(Math.random() * (i + 1));
 			[pool[i], pool[j]] = [pool[j], pool[i]];
 		}
-		letters = pool.slice(0, symbols.length);
+		letters = pool.slice(0, SYMBOLS.length);
 	}
 </script>
 
-<figure class="key">
-	<div class="grid">
-		{#each symbols as code, i}
-			<div class="pair" title={code}>
-				<Glyph {code} />
-				<span class="letter">{letters[i]}</span>
-			</div>
-		{/each}
-	</div>
+<figure>
+	<KeyGrid {letters} showUnused />
 	<figcaption>
 		One random candidate solution.
 		<button onclick={shuffle}>Shuffle</button>
@@ -36,53 +30,8 @@
 </figure>
 
 <style>
-	.key {
+	figure {
 		margin: 2rem 0;
-		-webkit-text-size-adjust: 100%;
-		text-size-adjust: 100%;
-	}
-
-	/* 11 columns gives two even rows for the 22 symbols, and still fits a phone.
-	   Coloured like the real panels (dark symbols on pale green) in both themes. */
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(11, minmax(0, 1fr));
-		gap: 16px 6px;
-		max-width: 520px;
-		margin: 0 auto;
-		padding: 18px 16px 14px;
-		border-radius: 6px;
-		background: #d3e2c9;
-		color: #1a1f1c;
-	}
-
-	.pair {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 6px;
-	}
-
-	.pair :global(svg) {
-		width: 100%;
-		max-width: 34px;
-	}
-
-	.letter {
-		width: 100%;
-		padding-top: 4px;
-		border-top: 1px solid rgba(26, 31, 28, 0.25);
-		text-align: center;
-		font-family: ui-monospace, Menlo, Consolas, monospace;
-		font-size: 18px;
-		font-weight: 600;
-	}
-
-	@media (max-width: 600px) {
-		.grid {
-			padding: 12px 8px 10px;
-			gap: 12px 4px;
-		}
 	}
 
 	figcaption {

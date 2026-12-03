@@ -11,6 +11,7 @@ date: '2026-12-31'
     import Quote from '$lib/Quote.svelte';
     import Decryptor from './Decryptor.svelte';
     import CandidateKey from './CandidateKey.svelte';
+    import MoveDemo from './MoveDemo.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -183,17 +184,22 @@ To use this algorithm, we need:
 
 This one is simple, every unique mapping from symbols to letters is a candidate solution.
 
+Remember that there are 22 unique symbols on the transcribed panel but most languages have more letters than that, so any candidate solution will have some unused letters.
+
 <CandidateKey />
 
 #### Moving between candidate solutions
 
-Here are two potential moves we can imagine between candidate solutions:
+Here are two potential small moves we can imagine between candidate solutions:
 
 - choose two symbols and swap the letters assigned to them
-- pick a symbol and change its assigned letter to a letter that's not currently used (remember that there are 22 unique symbols on the transcribed panel but most languages have more letters than that, so any candidate solution has some unused letters)
+- pick a symbol and change its assigned letter to a letter that's not currently used
+
+<MoveDemo />
 
 #### Scoring a candidate solution
 
+To evaluate how good a candidate solution is, we need to measure how much the text we obtain using that solution looks like readable text in a language.
 
 ### Attempt 1: German
 

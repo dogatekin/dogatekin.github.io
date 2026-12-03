@@ -17,3 +17,14 @@ A12 A42 A12 A31 A42 - A32 C31 B21 C23 C31 D13 D13 D42 - D42 A32 D21 A32
 
 A13 B21 C13 C13 - C31 C23 C31 C13 C43 D32 - C43 C23 C23 D21
 `;
+
+// Every distinct symbol on the panel, in code order.
+export const SYMBOLS = [...new Set(PANEL_1.match(/[A-D][1-4][1-4]/g))].sort();
+
+export const ALPHABET = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+
+// The example candidate shown in the post, one letter per symbol above.
+export const EXAMPLE_KEY = [...'MXRAKOTZLFBWHUESGJVNCP'];
+
+// How long letters take to fly to their new spot when a candidate changes.
+export const FLY_MS = 600;
