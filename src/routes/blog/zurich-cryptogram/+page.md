@@ -4,14 +4,14 @@ date: '2026-12-31'
 ---
 
 <svelte:head>
-    <title>Decoding Cryptograms</title>
+    <title>Decoding a Cryptogram in Zürich</title>
 </svelte:head>
 
 <script>
-    import Quote from '$lib/Quote.svelte';
     import Decryptor from './Decryptor.svelte';
     import CandidateKey from './CandidateKey.svelte';
     import MoveDemo from './MoveDemo.svelte';
+    import ScoringDemo from './ScoringDemo.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -31,7 +31,7 @@ If you ever find yourself at the Höschgasse tram stop in Zürich ([Google Stree
     <figcaption>The strange symbols in question, courtesy of Google Street View.</figcaption>
 </figure>
 
-If you then spend some time looking at these symbols, like I did, you might notice:
+If you spend some time looking at these symbols, like I did, you might notice:
 - the symbols are grouped into chunks of a few symbols at a time like words,
 - many symbols are repeated across the text, as letters would,
 - and there are even punctuation marks scattered around.
@@ -158,13 +158,15 @@ A13 B21 C13 C13 - C31 C23 C31 C13 C43 D32 - C43 C23 C23 D21
 
 I know it doesn't look much better than the photo, but having the entire page transcribed and on a computer lets us start experimenting with decryption attempts!
 
+I'll keep using the symbols below because they look nicer, but know that behind the scenes they are all represented by codes like A13.
+
 ## Interactive decryption
 
-One thing we can try at this point, is to just attempt decrypting manually! Any coding agent is good enough to build a simple interactive tool for us to play with.
+One thing we can try at this point, is to just attempt decrypting manually! Any coding agent is good enough to build a simple interactive tool for us to play with. I also flipped the panel to obtain the "inside" view, as we're assuming that's how it is meant to be read.
 
 <Decryptor />
 
-Unfortunately, I did not get very far with my attempts.
+Unfortunately, I did not get very far with my manual decryption attempts.
 
 ## Computational decryption
 
@@ -201,7 +203,29 @@ Here are two potential small moves we can imagine between candidate solutions:
 
 To evaluate how good a candidate solution is, we need to measure how much the text we obtain using that solution looks like readable text in a language.
 
+This is where quadgrams come in. A quadgram (aka 4-gram) is any continuous sequence of four characters in a text.
+
+If a candidate solution leads to many quadgrams that we often see in real human texts, the candidate gets a good score. If it leads to many quadgrams that are very rare in real texts, the candidate gets a bad score.
+
+To be able to use this technique, we need to either find quadgram statistics online for languages we want to check, or we need to estimate these frequencies ourselves by downloading a corpus of text and counting. Claude suggested we could just download a few Wikipedia pages and do our own counting.
+
+Using those self-counted statistics, here is how the scoring might look for a completely random candidate solution:
+
+<ScoringDemo candidate="random" />
+
+And here is how a better candidate closer to the true solution (THE TRAM IS HERE) might be scored:
+
+<ScoringDemo />
+
+Note that spaces also count as characters when checking quadgrams, this lets us capture popular word starts and word endings, in addition to common small words.
+
+The mathematical details of why all the scores are negative are out of the scope of this post, the important takeaway is that common quadgrams get better scores and rare ones are penalized!
+
 ### Attempt 1: German
+
+Being in Zürich and given the long words in the panel, the first natural language to try was German. 
+
+The quadgram statistics again came from a few Wikipedia pages in German.
 
 ### Attempt 2: Latin
 

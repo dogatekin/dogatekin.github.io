@@ -10,7 +10,7 @@ date: '2025-12-17'
 
 # {title}
 
-Continuing my series of diving into game design analysis whenever a game sufficiently frustrates me ([previous episode here](../game-frustration/)), I want to talk about a specific level called Grey Spectrum in the co-op puzzle game Solvimus. Full spoilers below for this level.
+Continuing my series of diving into game design analysis whenever a game sufficiently frustrates me ([previous episode here](../game-frustration/)), I want to talk about a specific level called Grey Spectrum in the co-op puzzle game [Solvimus](https://store.steampowered.com/app/3980290/Solvimus/). Full spoilers below for this level.
 
 ## Previously in Solvimus
 
