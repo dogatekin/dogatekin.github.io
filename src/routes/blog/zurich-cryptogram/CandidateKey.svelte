@@ -30,7 +30,7 @@
 		{/each}
 	</div>
 	<figcaption>
-		One random candidate solution: each symbol gets a different letter.
+		One random candidate solution.
 		<button onclick={shuffle}>Shuffle</button>
 	</figcaption>
 </figure>
@@ -42,13 +42,18 @@
 		text-size-adjust: 100%;
 	}
 
-	/* 11 columns gives two even rows for the 22 symbols, and still fits a phone. */
+	/* 11 columns gives two even rows for the 22 symbols, and still fits a phone.
+	   Coloured like the real panels (dark symbols on pale green) in both themes. */
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(11, minmax(0, 1fr));
 		gap: 16px 6px;
 		max-width: 520px;
 		margin: 0 auto;
+		padding: 18px 16px 14px;
+		border-radius: 6px;
+		background: #d3e2c9;
+		color: #1a1f1c;
 	}
 
 	.pair {
@@ -66,11 +71,18 @@
 	.letter {
 		width: 100%;
 		padding-top: 4px;
-		border-top: 1px solid var(--card-bg);
+		border-top: 1px solid rgba(26, 31, 28, 0.25);
 		text-align: center;
 		font-family: ui-monospace, Menlo, Consolas, monospace;
 		font-size: 18px;
-		color: var(--headline);
+		font-weight: 600;
+	}
+
+	@media (max-width: 600px) {
+		.grid {
+			padding: 12px 8px 10px;
+			gap: 12px 4px;
+		}
 	}
 
 	figcaption {
