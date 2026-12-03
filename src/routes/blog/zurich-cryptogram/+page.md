@@ -158,15 +158,15 @@ A13 B21 C13 C13 - C31 C23 C31 C13 C43 D32 - C43 C23 C23 D21
 
 I know it doesn't look much better than the photo, but having the entire page transcribed and on a computer lets us start experimenting with decryption attempts!
 
-I'll keep using the symbols below because they look nicer, but know that behind the scenes they are all represented by codes like A13.
+I'll sometimes go back to using the symbols below because they look nicer, but know that behind the scenes they are all represented by codes like A13.
 
 ## Interactive decryption
 
-One thing we can try at this point, is to just attempt decrypting manually! Any coding agent is good enough to build a simple interactive tool for us to play with. I also flipped the panel to obtain the "inside" view, as we're assuming that's how it is meant to be read.
+One thing we can try at this point, is to just attempt decrypting manually! Any coding agent is good enough to build a simple interactive tool for us to play with. I also flipped the panel so we can see it in the order I assume it should be read.
 
 <Decryptor />
 
-Unfortunately, I did not get very far with my manual decryption attempts.
+Unfortunately, I did not get very far with my manual decryption attempts, but you are welcome to try!
 
 ## Computational decryption
 
@@ -225,7 +225,7 @@ The mathematical details of why all the scores are negative are out of the scope
 
 Being in Zürich and given the long words in the panel, the first natural language to try was German. 
 
-The quadgram statistics again came from a few Wikipedia pages in German.
+The quadgram statistics again came from a few Wikipedia pages in German. Popular quadgrams include a lot of three-letter word + space combinations, such as `␣der` and `und␣` in addition to common German letter sequences like `isch` and `chen`.
 
 ### Attempt 2: Latin
 
@@ -260,6 +260,17 @@ The quadgram statistics again came from a few Wikipedia pages in German.
             flex-basis: 72%;
             scroll-snap-align: start;
         }
+    }
+
+    /* Quadgrams in the text (inline code), as small chips like in the scoring demo. */
+    p code {
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: var(--tag-bg);
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        font-weight: 600;
+        white-space: pre;
     }
 
     /* Scrolls sideways if the lines don't fit (e.g. on phones). */

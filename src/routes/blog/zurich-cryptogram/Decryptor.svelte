@@ -54,7 +54,15 @@
 	function onKeydown(e, cell) {
 		if (e.key === 'ArrowRight') inputs[cell.idx + 1]?.focus();
 		else if (e.key === 'ArrowLeft') inputs[cell.idx - 1]?.focus();
-		else return;
+		else if (e.key === 'Backspace') {
+			// Like a crossword: clear this box, or if it's already empty, go back and clear that one.
+			let target = cell;
+			if (!key[cell.sym] && cell.idx > 0) {
+				target = cells[cell.idx - 1];
+				inputs[target.idx].focus();
+			}
+			delete key[target.sym];
+		} else return;
 		e.preventDefault();
 	}
 
@@ -70,43 +78,45 @@
 		<button onclick={() => (key = {})} disabled={assigned === 0}>Reset</button>
 	</div>
 
-	{#each rows as row}
-		{#if row}
-			<div class="row">
-				{#each row as word}
-					<div class="word">
-						{#each word as cell}
-							{#if cell.punct}
-								<span class="punct">{cell.punct}</span>
-							{:else}
-								<label
-									class="cell"
-									class:active={cell.sym === active}
-									class:dup={duplicates.has(key[cell.sym])}
-								>
-									<input
-										bind:this={inputs[cell.idx]}
-										value={key[cell.sym] ?? ''}
-										oninput={(e) => onInput(e, cell)}
-										onkeydown={(e) => onKeydown(e, cell)}
-										onfocus={(e) => onFocus(e, cell)}
-										onblur={() => (active = null)}
-										aria-label="Letter for symbol {cell.sym}"
-										autocomplete="off"
-										autocapitalize="characters"
-										spellcheck="false"
-									/>
-									<small>{cell.sym}</small>
-								</label>
-							{/if}
-						{/each}
-					</div>
-				{/each}
-			</div>
-		{:else}
-			<div class="gap"></div>
-		{/if}
-	{/each}
+	<div class="lines">
+		{#each rows as row}
+			{#if row}
+				<div class="row">
+					{#each row as word}
+						<div class="word">
+							{#each word as cell}
+								{#if cell.punct}
+									<span class="punct">{cell.punct}</span>
+								{:else}
+									<label
+										class="cell"
+										class:active={cell.sym === active}
+										class:dup={duplicates.has(key[cell.sym])}
+									>
+										<input
+											bind:this={inputs[cell.idx]}
+											value={key[cell.sym] ?? ''}
+											oninput={(e) => onInput(e, cell)}
+											onkeydown={(e) => onKeydown(e, cell)}
+											onfocus={(e) => onFocus(e, cell)}
+											onblur={() => (active = null)}
+											aria-label="Letter for symbol {cell.sym}"
+											autocomplete="off"
+											autocapitalize="characters"
+											spellcheck="false"
+										/>
+										<small>{cell.sym}</small>
+									</label>
+								{/if}
+							{/each}
+						</div>
+					{/each}
+				</div>
+			{:else}
+				<div class="gap"></div>
+			{/if}
+		{/each}
+	</div>
 </div>
 
 <style>
@@ -144,28 +154,26 @@
 		cursor: default;
 	}
 
-	/* Left-aligned, read left to right; words wrap onto new lines on small screens. */
-	.row {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-start;
-		column-gap: 14px;
-		row-gap: 6px;
-		margin-bottom: 6px;
+	/* Lines never wrap, so they keep the panel's layout; on narrow screens they scroll sideways. */
+	.lines {
+		overflow-x: auto;
 	}
 
-	/* Words move to the next line whole; only a word wider than the line itself wraps. */
+	/* Left-aligned, read left to right. */
+	.row {
+		display: flex;
+		width: max-content;
+		column-gap: 22px;
+		margin-bottom: 10px;
+	}
+
 	.word {
 		display: flex;
-		flex-wrap: wrap;
-		flex-shrink: 0;
-		max-width: 100%;
-		justify-content: flex-start;
 		gap: 2px;
 	}
 
 	.gap {
-		height: 18px;
+		height: 22px;
 	}
 
 	.cell {
@@ -225,7 +233,7 @@
 		}
 
 		.row {
-			column-gap: 10px;
+			column-gap: 16px;
 		}
 
 		.cell {
