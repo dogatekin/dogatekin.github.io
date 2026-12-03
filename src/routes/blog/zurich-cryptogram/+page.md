@@ -10,6 +10,7 @@ date: '2026-12-31'
 <script>
     import Quote from '$lib/Quote.svelte';
     import Decryptor from './Decryptor.svelte';
+    import CandidateKey from './CandidateKey.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -169,6 +170,30 @@ Unfortunately, I did not get very far with my attempts.
 At this point, I asked Claude Opus 5.5 to teach me some computational decryption techniques we could try on this cryptogram. It suggested trying "simulated annealing with quadgram scoring" which sounds like intimidating technical jargon, but turns out to be relatively intuitive! 
 
 ### Simulated annealing with quadgram scoring
+
+[Simulated annealing](https://en.wikipedia.org/wiki/Simulated_annealing) is a probabilistic algorithm for optimizing a given function. It starts with a random candidate solution, and iteratively tries to make small moves to other candidate solutions to try to find the optimum. In general, the algorithm tries to move to candidate solutions that improve the score it's trying to optimize, but will sometimes allow switching to worse candidates for exploring different parts of the solution space, especially early on in the process.
+
+To use this algorithm, we need:
+
+- a way to represent candidate solutions,
+- a way to make small moves from one candidate solution to another,
+- and a way to score candidate solutions so we know which ones are better than others.
+
+#### Candidate solutions
+
+This one is simple, every unique mapping from symbols to letters is a candidate solution.
+
+<CandidateKey />
+
+#### Moving between candidate solutions
+
+Here are two potential moves we can imagine between candidate solutions:
+
+- choose two symbols and swap the letters assigned to them
+- pick a symbol and change its assigned letter to a letter that's not currently used (remember that there are 22 unique symbols on the transcribed panel but most languages have more letters than that, so any candidate solution has some unused letters)
+
+#### Scoring a candidate solution
+
 
 ### Attempt 1: German
 
