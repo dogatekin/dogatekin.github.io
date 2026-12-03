@@ -9,6 +9,7 @@ date: '2026-12-31'
 
 <script>
     import Quote from '$lib/Quote.svelte';
+    import Decryptor from './Decryptor.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -35,7 +36,7 @@ If you then spend some time looking at these symbols, like I did, you might noti
 
 This makes it very likely that we are looking at a [cryptogram](https://en.wikipedia.org/wiki/Cryptogram), a type of puzzle where some originally readable text (called the *plaintext*) is encrypted via various methods to obtain a seemingly unreadable version of it (called the *ciphertext*).
 
-I want to walk you through my journey of decoding it and uncovering the original text, which will also reveal the artist behind it and how it came to be installed in this office building.
+I want to walk you through my journey of decoding it and uncovering the original text, which will also reveal the artist behind it and how it came to be installed in this office building that belongs to a Zürich law firm called Walder Wyss.
 
 If you instead want to try your hand at cracking it yourself, you can find the pictures of the 6 panels below, before the spoilers start!
 
@@ -109,7 +110,7 @@ Using these observations, we can uniquely identify each symbol by three pieces o
 
 If we zoom in on the first symbol of the second word:
 
-<img src="./assets/image.png" alt="One symbol" width="400"/>
+<img src="./assets/one-symbol.png" alt="One symbol" width="400"/>
 
 So I would transcribe this symbol as D42.
 
@@ -157,7 +158,15 @@ I know it doesn't look much better than the photo, but having the entire page tr
 
 ## Interactive decryption
 
+One thing we can try at this point, is to just attempt decrypting manually! Any coding agent is good enough to build a simple interactive tool for us to play with.
+
+<Decryptor />
+
+Unfortunately, I did not get very far with my attempts.
+
 ## Computational decryption
+
+At this point, I asked Claude Opus 5.5 to teach me some computational decryption techniques we could try on this cryptogram. It suggested trying "simulated annealing with quadgram scoring" which sounds like intimidating technical jargon, but turns out to be relatively intuitive! 
 
 ### Simulated annealing with quadgram scoring
 
