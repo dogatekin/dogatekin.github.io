@@ -12,6 +12,7 @@ date: '2026-12-31'
     import CandidateKey from './CandidateKey.svelte';
     import MoveDemo from './MoveDemo.svelte';
     import ScoringDemo from './ScoringDemo.svelte';
+    import Annealer from './Annealer.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -134,7 +135,7 @@ Why does this matter? Because it's a good indication that we might be looking at
 
 ## Panel 1 transcribed
 
-With some help from my brother, I manually transcribed all the symbols on Panel 1. This is how that looks (spaces represented by hyphens):
+With some help from my brother, I manually transcribed all the symbols on Panel 1 (since it was the shortest one). This is how that looks (spaces represented by hyphens):
 
 <div class="transcript">
 <pre>
@@ -227,9 +228,60 @@ Being in Zürich and given the long words in the panel, the first natural langua
 
 The quadgram statistics again came from a few Wikipedia pages in German. Popular quadgrams include a lot of three-letter word + space combinations, such as `␣der` and `und␣` in addition to common German letter sequences like `isch` and `chen`.
 
+Below you can try the simulated annealing algorithm starting from different random candidate solutions.
+
+<Annealer lang="de" />
+
+You'll notice that each attempt converges to a separate solution, often around a similar score range. The lucky outputs look like almost readable text, but definitely not actual German.
+
+Even though this attempt didn't lead to a solution, it can still lead us in the right direction! Did you notice suffixes like `-orum`, `-us`, and `-as` in many of the attempts? Maybe this is a sign to try another language?
+
 ### Attempt 2: Latin
 
+Let's run the exact same algorithm, but replace the quadgram frequencies with new ones obtained from a bunch of Latin pages on [Vicipaedia](https://la.wikipedia.org/wiki/Vicipaedia:Pagina_prima). Common quadgrams in this language include `␣et␣`, `␣in␣`, `rum␣`, and `␣est`.
+
+<Annealer lang="la" />
+
+You should notice that no matter the starting candidate, unless you are really unlucky, the algorithm always converges to the same, true solution! We cracked the cipher!
+
 ## So what does it say?
+
+In Latin, here is what this panel says:
+
+> Silvani et Albani Turicensium iuris consultorum iussu illas fabulosas quattuor mundi aetates ex primo P. Ovidii Nasonis Metamorphoseon libro hauriens scriptura cryptographica magna cum sagacitate effinxit Ursus Beatus Ruber.
+>
+> Anno Domini MMXV
+
+This is a translation from Claude (Google Translate gives back something similar):
+
+> By order of Silvanus and Albanus, legal experts of Zürich, Ursus Beatus Ruber, drawing on the first book of P. Ovidius Naso's Metamorphoses, rendered those fabled four ages of the world in cryptographic script with great ingenuity.
+>
+> In the year of our Lord 2015
+
+As we expected, this Panel 1 is indeed the last part of the text, and in fact turns out to be the [colophon](https://en.wikipedia.org/wiki/Colophon_(publishing)), which tells us about the cryptogram itself! 
+
+Here are some things we can learn from it:
+
+**"By order of Silvanus and Albanus, legal experts of Zürich."**
+- Silvanus comes from "silva" which means "forest" in Latin. In German it would be Wald.
+- Albanus comes from "alba" which means "white" in Latin. In German it would be Weiss (or Wiis in Swiss German).
+- As I mentioned at the beginning, the building belongs to the law firm [Walder Wyss](https://de.wikipedia.org/wiki/Walder_Wyss)! The name comes from two of its founders Ernst Walder (Silvanus) and Hans B. Wyss (Albanus).
+
+**"Ursus Beatus Ruber ... rendered ... in cryptographic script with great ingenuity."**
+- Ruber means "red" in Latin, which would be Rot in German. So we could translate this name to Urs Beat Rot.
+- [Urs Beat Roth](https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694) is a Swiss architect and artist who describes himself as a "geometry engineer". We found our artist!
+
+**"drawing on the first book of P. Ovidius Naso's Metamorphoses"**
+- [Metamorphoses](https://en.wikipedia.org/wiki/Metamorphoses) is (apparently) a Latin poem from 8 CE by the roman poet [Ovid](https://en.wikipedia.org/wiki/Ovid). This gives us a pretty big hint that the other panels will be encrypted versions of parts of this poem. I'll talk more about those below!
+
+**"year of our lord 2015"**
+- This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone talk about it before, and my searches online didn't bring up anything talking about it either. I hope this post might satisfy the curiosity of others who have seen it before and wondered like me!
+
+## The other panels
+
+
+## The symbol alphabet
+
 
 ## Closing thoughts
 
@@ -259,6 +311,51 @@ The quadgram statistics again came from a few Wikipedia pages in German. Popular
         .carousel figure {
             flex-basis: 72%;
             scroll-snap-align: start;
+        }
+    }
+
+    /* The decoded inscription and its translation (the only blockquotes in this post), styled
+       like a plaque in the panels' own colours: Roman-style capitals on pale green, in a thin
+       inset frame. */
+    blockquote {
+        max-width: 560px;
+        margin: 2.5rem auto;
+        padding: 2rem 2.25rem;
+        border: none;
+        border-radius: 6px;
+        background: #d3e2c9;
+        box-shadow:
+            inset 0 0 0 8px #d3e2c9,
+            inset 0 0 0 9px rgba(26, 31, 28, 0.45);
+        color: #1a1f1c;
+        font-family: 'Trajan Pro', Cinzel, 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        font-style: normal;
+        font-size: 0.95rem;
+        line-height: 1.9;
+        letter-spacing: 0.14em;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    blockquote p {
+        margin: 0;
+    }
+
+    /* "Anno Domini MMXV", set apart under a short rule. */
+    blockquote p:last-child {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(26, 31, 28, 0.35);
+        display: inline-block;
+        font-size: 0.85em;
+        letter-spacing: 0.3em;
+    }
+
+    @media (max-width: 600px) {
+        blockquote {
+            padding: 1.5rem 1.25rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
         }
     }
 

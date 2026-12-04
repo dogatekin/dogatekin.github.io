@@ -9,15 +9,17 @@
 	let {
 		letters, // one letter per symbol, in SYMBOLS order
 		highlight = [], // letters to highlight, wherever they are
-		showUnused = false // also show the letters no symbol is using
+		showUnused = false, // also show the letters no symbol is using
+		alphabet = ALPHABET, // all the letters a symbol could have
+		fly = true // animate letters moving; off when they change many times a second
 	} = $props();
 
 	const [send, receive] = crossfade({
-		duration: FLY_MS,
-		fallback: (node) => fade(node, { duration: 200 })
+		duration: () => (fly ? FLY_MS : 0),
+		fallback: (node) => fade(node, { duration: fly ? 200 : 0 })
 	});
 
-	const unused = $derived(ALPHABET.filter((l) => !letters.includes(l)));
+	const unused = $derived(alphabet.filter((l) => !letters.includes(l)));
 </script>
 
 <div class="panel">
@@ -45,7 +47,7 @@
 					class:hl={highlight.includes(l)}
 					in:receive={{ key: l }}
 					out:send={{ key: l }}
-					animate:flip={{ duration: 300 }}>{l}</span
+					animate:flip={{ duration: fly ? 300 : 0 }}>{l}</span
 				>
 			{/each}
 		</div>
