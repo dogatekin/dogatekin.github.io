@@ -1,7 +1,7 @@
 <script>
 	// The solved key, laid out the way the alphabet runs through the symbols: one row per
 	// corner, one column per pair of heights (left, right). Reading the rows in order
-	// D, C, A, B spells the alphabet.
+	// D, C, A, B spells the modern alphabet, J, K and W included.
 	import Glyph from './Glyph.svelte';
 
 	const PAIRS = ['21', '31', '12', '32', '42', '13', '23', '43', '24'];
@@ -12,7 +12,8 @@
 		{ corner: 'B', letters: 'XYZ' }
 	];
 
-	// Letters never seen on any panel: their symbols are only predicted by the pattern.
+	// Letters never seen on any panel. Their slots are implied by the order of the others
+	// (L sits two columns after I; W follows V), so their symbols are predicted, not seen.
 	const PREDICTED = new Set(['J', 'K', 'W']);
 </script>
 
@@ -45,9 +46,8 @@
 		</div>
 	</div>
 	<figcaption>
-		The full alphabet: rows are the corner with the thick gap, columns the left and right
-		heights. Faded symbols (J, K, W) never appear on the panels; they are where the pattern
-		says they should be.
+		Faded symbols (J, K, W) never appear on the panels but their places are implied by the
+		ordering of the other letters.
 	</figcaption>
 </figure>
 

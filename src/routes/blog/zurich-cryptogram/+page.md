@@ -277,12 +277,29 @@ Here are some things we can learn from it:
 
 ## The symbol alphabet
 
+After decrypting the whole text, this is the mapping we find between symbols and actual letters, laid out in a grid according to my transcription technique:
+
 <SymbolAlphabet />
 
+It turns out there is a system after all to how the substitution of letters to symbols was made.
+
+As we go alphabetically through the [ISO basic Latin alphabet](https://en.wikipedia.org/wiki/ISO_basic_Latin_alphabet), the first letters all have the vertical line at corner D, the next set of letters at corner C, then A, then B.
+
+Within a corner group, we can see the letters are sorted by (right height, left height) pairs, or if we were looking at the symbols from the inside they would be sorted by (left height, right height) pairs.
+
+With my transcription, each group goes 21, 31, 12, 32, 42, 13, 23, 43, 24 where it's hard to see the sorting. If we had transcribed the flipped inside-view versions though, the groups would go from smallest number to biggest number: 12, 13, 21, 23, 24, 31, 32, 34, 42.
+
+It seems another restriction the artist decided to impose on the symbols was that there should not be any symbols going from height 4 to height 1 or vice versa, explaining the lack of any 41 and 14 in the alphabet.
+
+Knowing this system, we are also able to figure out how the letters that don't appear in the panels (J, K, W) would look as a symbol.
 
 ## Closing thoughts
 
-This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone mention it before, and my searches online didn't bring up anything talking about it either. I hope this post might satisfy the curiosity of others who have seen it before and wondered like me!
+This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone mention it before, and my searches online didn't bring up anything talking about it either.
+
+Please [write to me](mailto:dotekin@gmail.com) if you feel like discussing anything about this installation and my write-up, especially if you've seen this cryptogram, thought about it, or solved it before!
+
+In any case, I hope this post will satisfy the curiosity of others who have seen it before and wondered like me!
 
 <HiddenMessage />
 
