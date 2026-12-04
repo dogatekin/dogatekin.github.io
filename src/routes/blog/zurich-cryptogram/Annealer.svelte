@@ -318,22 +318,37 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* The decrypted panel, read left to right. Scrolls sideways on narrow screens. */
+	/* The decrypted panel, read left to right, styled like the plaques for the decoded text
+	   further down: Roman-style capitals on pale green in a thin inset frame.
+	   Scrolls sideways on narrow screens. */
 	.text {
-		width: fit-content;
+		box-sizing: border-box;
+		/* A fixed width: letters have different widths in this font, so a box sized to the
+		   text would jump around while the letters change. */
+		width: 460px;
 		max-width: 100%;
 		margin: 0 auto;
-		text-align: left;
+		padding: 1.5rem 2rem;
 		overflow-x: auto;
-		font-family: ui-monospace, Menlo, Consolas, monospace;
-		font-size: 18px;
-		line-height: 1.6;
+		border-radius: 6px;
+		background: #d3e2c9;
+		box-shadow:
+			inset 0 0 0 8px #d3e2c9,
+			inset 0 0 0 9px rgba(26, 31, 28, 0.45);
+		color: #1a1f1c;
+		text-align: left;
+		font-family: 'Trajan Pro', Cinzel, 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+		font-size: 17px;
+		line-height: 1.75;
+		letter-spacing: 0.14em;
 		white-space: pre;
 	}
 
 	@media (max-width: 600px) {
 		.text {
-			font-size: 16px;
+			padding: 1.25rem 1.25rem;
+			font-size: 15px;
+			letter-spacing: 0.08em;
 		}
 	}
 

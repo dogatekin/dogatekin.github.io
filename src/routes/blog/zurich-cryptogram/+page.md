@@ -1,6 +1,6 @@
 ---
 title: Decoding a cryptogram I found next to a Zürich tram stop
-date: '2026-12-31'
+date: '2026-12-10'
 ---
 
 <svelte:head>
@@ -13,6 +13,7 @@ date: '2026-12-31'
     import MoveDemo from './MoveDemo.svelte';
     import ScoringDemo from './ScoringDemo.svelte';
     import Annealer from './Annealer.svelte';
+    import HiddenMessage from './HiddenMessage.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -274,8 +275,6 @@ Here are some things we can learn from it:
 **"drawing on the first book of P. Ovidius Naso's Metamorphoses"**
 - [Metamorphoses](https://en.wikipedia.org/wiki/Metamorphoses) is (apparently) a Latin poem from 8 CE by the roman poet [Ovid](https://en.wikipedia.org/wiki/Ovid). This gives us a pretty big hint that the other panels will be encrypted versions of parts of this poem. I'll talk more about those below!
 
-**"year of our lord 2015"**
-- This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone talk about it before, and my searches online didn't bring up anything talking about it either. I hope this post might satisfy the curiosity of others who have seen it before and wondered like me!
 
 ## The other panels
 
@@ -284,6 +283,10 @@ Here are some things we can learn from it:
 
 
 ## Closing thoughts
+
+This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone mention it before, and my searches online didn't bring up anything talking about it either. I hope this post might satisfy the curiosity of others who have seen it before and wondered like me!
+
+<HiddenMessage />
 
 <style>
     .carousel {
