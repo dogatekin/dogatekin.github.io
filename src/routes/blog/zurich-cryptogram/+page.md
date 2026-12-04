@@ -14,6 +14,8 @@ date: '2026-12-10'
     import ScoringDemo from './ScoringDemo.svelte';
     import Annealer from './Annealer.svelte';
     import HiddenMessage from './HiddenMessage.svelte';
+    import SymbolAnatomy from './SymbolAnatomy.svelte';
+    import SymbolAlphabet from './SymbolAlphabet.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -73,7 +75,7 @@ If you focus on, e.g., the first panel, you'll see a lot of long words and not m
 
 ### Mysterious vertical bars |
 
-On all panels except the first, there are thin vertical bars without scattered around. These don't have wiggly lines like the other symbols.
+On all panels except the first, there are thin vertical bars scattered around. These don't have wiggly lines like the other symbols.
 
 They don't seem to be punctuation, as we already have those. They also don't seem to act as line breaks or paragraph endings, as we can see emtpy lines serving that purpose on several panels.
 
@@ -106,17 +108,11 @@ To me it's easier to see each symbol as a path of white line segments on top of 
 - there seem to be four distinct height levels for those horizontal lines,
 - each symbol also has a thicker vertical line segment coming down or up from one of the four corners of the rectangle.
 
-Here is the same image with the four height levels annotated:
-
-![A couple words annotated](./assets/couple-words-annotated.png)
-
 Using these observations, we can uniquely identify each symbol by three pieces of information: its left height, its right height, and the corner with the thick line.
 
-If we zoom in on the first symbol of the second word:
+<SymbolAnatomy code="D42" />
 
-<img src="./assets/one-symbol.png" alt="One symbol" width="400"/>
-
-So I would transcribe this symbol as D42.
+We can now turn each symbol into a small "codename" like D42 or A13.
 
 ## New observations unlocked
 
@@ -280,6 +276,8 @@ Here are some things we can learn from it:
 
 
 ## The symbol alphabet
+
+<SymbolAlphabet />
 
 
 ## Closing thoughts
