@@ -1,0 +1,1 @@
+import{a as r,t as e}from"../chunks/disclose-version.Bl5eTtR1.js";import"../chunks/legacy.CDfvEGq-.js";import{n as a}from"../chunks/runtime.D-QtOucg.js";var n=e("<h1>404</h1> <h2>Sorry, this page does not exist (yet)!</h2>",1);function i(t){var o=n();a(2),r(t,o)}export{i as component};
