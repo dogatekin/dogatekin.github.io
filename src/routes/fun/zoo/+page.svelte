@@ -1,11 +1,10 @@
 <script>
+	import Meta from '$lib/Meta.svelte';
 	import P5 from 'p5-svelte';
     import { zoo } from '$lib/fun/zoo/zoo.ts';
 </script>
 
-<svelte:head>
-	<title>Doga Tekin | Zoo</title>
-</svelte:head>
+<Meta title="Doga Tekin | Zoo" description="A procedural animation sketch by Doga Tekin." />
 
 <div class="content">
 	<P5 sketch={zoo} />

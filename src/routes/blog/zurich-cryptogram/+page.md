@@ -1,13 +1,12 @@
 ---
 title: Cracking a cryptogram I found in Zürich
 date: '2026-12-10'
+description: "Cracking a cryptogram I found in an office window next to a Zürich tram stop."
 ---
 
-<svelte:head>
-    <title>Cracking a Cryptogram in Zürich</title>
-</svelte:head>
-
 <script>
+    import Meta from '$lib/Meta.svelte';
+    import cover from './assets/og-cover.jpg';
     import PostDate from '$lib/PostDate.svelte';
     import Decryptor from './Decryptor.svelte';
     import CandidateKey from './CandidateKey.svelte';
@@ -28,6 +27,8 @@ date: '2026-12-10'
 
     const panels = [panel1, panel2, panel3, panel4, panel5, panel6];
 </script>
+
+<Meta {title} {description} image={cover} tabTitle="Cracking a Cryptogram in Zürich" type="article" />
 
 # {title}
 

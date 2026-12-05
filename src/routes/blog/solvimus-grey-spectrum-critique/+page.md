@@ -1,16 +1,19 @@
 ---
 title: Critique of a frustrating puzzle in Solvimus
 date: '2025-12-17'
+description: "Continuing my series of diving into game design analysis whenever a game sufficiently frustrates me."
 ---
 
 <svelte:head>
-	<title>Doga Tekin on Solvimus</title>
     <base target="_blank">
 </svelte:head>
 
 <script>
+    import Meta from '$lib/Meta.svelte';
     import PostDate from '$lib/PostDate.svelte';
 </script>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Solvimus" type="article" />
 
 # {title}
 

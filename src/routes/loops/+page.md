@@ -1,6 +1,8 @@
-<svelte:head>
-	<title>Doga Tekin | Loops</title>
-</svelte:head>
+<script>
+    import Meta from '$lib/Meta.svelte';
+</script>
+
+<Meta title="Doga Tekin | Loops" description="Animated loops by Doga Tekin." />
 
 # Loops
 

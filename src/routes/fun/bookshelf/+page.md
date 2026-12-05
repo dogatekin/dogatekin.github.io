@@ -1,8 +1,8 @@
-<svelte:head>
+<script>
+    import Meta from '$lib/Meta.svelte';
+</script>
 
-    <title>Doga Tekin | Bookshelf</title>
-
-</svelte:head>
+<Meta title="Doga Tekin | Bookshelf" description="Books Doga Tekin has read, by year." />
 
 # Bookshelf
 

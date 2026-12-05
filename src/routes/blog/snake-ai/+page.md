@@ -1,17 +1,15 @@
 ---
 title: 'Snake AI: X Ways'
 date: '2023-10-01'
+description: "There are countless ways to implement an AI to achieve a given task, such as playing a game. This post explores a few approaches."
 ---
 
-<svelte:head>
-
-    <title>Doga Tekin on Snake AI</title>
-
-</svelte:head>
-
 <script>
+    import Meta from '$lib/Meta.svelte';
     import PostDate from '$lib/PostDate.svelte';
 </script>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Snake AI" type="article" />
 
 # {title}
 

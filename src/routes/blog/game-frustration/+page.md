@@ -1,18 +1,21 @@
 ---
 title: Frustration in Hollow Knight and Celeste
 date: '2020-08-07'
+description: "An analysis of how two of my favourite games manage (or fail to manage) player frustration."
 ---
 
 <svelte:head>
-	<title>Doga Tekin on Game Frustration</title>
     <base target="_blank">
 </svelte:head>
 
 <script>
+    import Meta from '$lib/Meta.svelte';
     import PostDate from '$lib/PostDate.svelte';
     import YouTube from '$lib/YouTube.svelte';
     import Quote from '$lib/Quote.svelte';
 </script>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Game Frustration" type="article" />
 
 # {title}
 

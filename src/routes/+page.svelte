@@ -1,11 +1,10 @@
 <script>
+	import Meta from '$lib/Meta.svelte';
 	import Typed from '$lib/Typed.svelte';
 	import { base } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Doga Tekin</title>
-</svelte:head>
+<Meta />
 
 <div id="hero">
 	<h1>Hi, I'm Doga!</h1>

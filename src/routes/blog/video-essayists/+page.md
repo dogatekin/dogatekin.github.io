@@ -1,15 +1,15 @@
 ---
 title: Video Essayist Recommendations
 date: '2023-10-10'
+description: "Some of my favourite video essayists on YouTube, with a few recommendations from each one's catalogue."
 ---
 
-<svelte:head>
-    <title>Doga Tekin on Video Essayists</title>
-</svelte:head>
-
 <script>
+    import Meta from '$lib/Meta.svelte';
     import PostDate from '$lib/PostDate.svelte';
 </script>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Video Essayists" type="article" />
 
 # {title}
 

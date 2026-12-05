@@ -1,9 +1,11 @@
 ---
 title: The Hypnotic World of Degenerate Spirals
 date: "2021-05-07"
+description: "An exploration of spirals and the interesting patterns produced when we fail to properly draw them with code."
 ---
 
 <script>
+	import Meta from '$lib/Meta.svelte';
 	import PostDate from '$lib/PostDate.svelte';
 	import P5 from 'p5-svelte';
 	import Quote from '$lib/Quote.svelte';
@@ -29,12 +31,13 @@ date: "2021-05-07"
 
 <svelte:head>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
-	<title>Doga Tekin on Spirals</title>
 </svelte:head>
 
 <div class="warning" role="alert">
 	<strong>PSE WARNING:</strong> If you suffer from photosensitive epilepsy, please consider skipping this post! The visualisations on this page might trigger a seizure. Sorry!
 </div>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Spirals" type="article" />
 
 # {title}
 

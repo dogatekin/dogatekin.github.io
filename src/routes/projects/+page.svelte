@@ -1,4 +1,5 @@
 <script>
+	import Meta from '$lib/Meta.svelte';
 	import Matter from 'matter-js';
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
@@ -200,9 +201,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Doga Tekin | Projects</title>
-</svelte:head>
+<Meta title="Doga Tekin | Projects" description="Projects by Doga Tekin." />
 
 <h1>Projects</h1>
 

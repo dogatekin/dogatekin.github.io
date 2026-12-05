@@ -1,9 +1,11 @@
 ---
 title: Learning JAX by implementing a simple language model
 date: '2023-04-25'
+description: "Re-implementing makemore, Andrej Karpathy's simple implementation of a language model, in JAX."
 ---
 
 <script>
+    import Meta from '$lib/Meta.svelte';
     import PostDate from '$lib/PostDate.svelte';
     import Tabs from '$lib/Tabs.svelte';
     import { base } from '$app/paths';
@@ -17,9 +19,8 @@ date: '2023-04-25'
 	}
 </script>
 
-<svelte:head>
-    <title>Doga Tekin on Learning JAX</title>
-</svelte:head>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Learning JAX" type="article" />
 
 # {title}
 

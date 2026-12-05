@@ -1,16 +1,19 @@
 ---
 title: Reviving a Tweetcart
+description: "Modernizing a tweetcart, a tiny program small enough to fit in a tweet."
 ---
 
 <svelte:head>
-	<title>Doga Tekin on Tweetcarts</title>
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/themes/prism-tomorrow.min.css">
 </svelte:head>
 
 <script>
+	import Meta from '$lib/Meta.svelte';
 	import P5 from 'p5-svelte';
 	import { moon } from '$lib/tweetcart/moon.js';
 </script>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Tweetcarts" type="article" />
 
 # Modernizing a Tweetcart
 

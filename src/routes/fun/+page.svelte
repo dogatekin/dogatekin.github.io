@@ -1,4 +1,5 @@
 <script>
+	import Meta from '$lib/Meta.svelte';
 	import P5 from 'p5-svelte';
 	import Recommender from '$lib/Recommender.svelte';
 	import { anagram } from '$lib/fun/anagram.js';
@@ -6,9 +7,7 @@
 	import { base } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Doga Tekin | Fun</title>
-</svelte:head>
+<Meta title="Doga Tekin | Fun" description="Fun things on Doga Tekin's website." />
 
 <div class="content">
 	<h1>Fun</h1>

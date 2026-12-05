@@ -1,16 +1,16 @@
 ---
 title: 4-layer-deep acting
 date: '2026-07-19'
+description: "Acting as a character who is acting as a character who is acting as a character who is acting as a character."
 ---
 
-<svelte:head>
-    <title>Doga Tekin on 4-Layer-Deep Acting</title>
-</svelte:head>
-
 <script>
+    import Meta from '$lib/Meta.svelte';
     import PostDate from '$lib/PostDate.svelte';
     import Quote from '$lib/Quote.svelte';
 </script>
+
+<Meta {title} {description} tabTitle="Doga Tekin on 4-Layer-Deep Acting" type="article" />
 
 # {title}
 

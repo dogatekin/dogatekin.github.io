@@ -1,11 +1,10 @@
 <script>
+	import Meta from '$lib/Meta.svelte';
 	import Post from '$lib/Post.svelte';
 	import { base } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Doga Tekin | Blog</title>
-</svelte:head>
+<Meta title="Doga Tekin | Blog" description="Doga Tekin's blog." />
 
 <h1>Blog</h1>
 

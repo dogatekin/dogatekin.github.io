@@ -1,16 +1,19 @@
 ---
 title: Actually good mobile games
 date: '2021-02-07'
+description: "Great games that I think stand out among the growing number of disappointing mobile titles."
 ---
 
 <svelte:head>
-	<title>Doga Tekin on Mobile Games</title>
 	<base target="_blank">
 </svelte:head>
 
 <script>
+    import Meta from '$lib/Meta.svelte';
     import PostDate from '$lib/PostDate.svelte';
 </script>
+
+<Meta {title} {description} tabTitle="Doga Tekin on Mobile Games" type="article" />
 
 # {title}
 
