@@ -84,7 +84,7 @@ On all panels except the first, there are thin vertical bars scattered around. T
 
 They don't seem to be punctuation, as we already have those. They also don't seem to act as line breaks or paragraph endings, as we can see emtpy lines serving that purpose on several panels.
 
-This remained a mystery for me until I cracked the whole thing, but maybe you can already start guessing what they represent?
+This remained a mystery for me until I cracked the whole thing, but perhaps you can already start guessing what they represent?
 
 ## Transcribing the symbols
 
@@ -165,11 +165,11 @@ I'll sometimes go back to using the symbols below because they look nicer, but k
 
 ## Interactive decryption
 
-One thing we can try at this point, is to just attempt decrypting manually! Any coding agent is good enough to build a simple interactive tool for us to play with. I also flipped the panel so we can see it in the order I assume it should be read.
+One thing we can try at this point, is to just attempt decrypting manually. Any coding agent is good enough to build a simple interactive tool for us to play with.
+
+Unfortunately, I did not get very far with my manual decryption attempts, but you are welcome to give it a try below! Note that I also flipped the panel so we can see it in the order I assumed it should be read.
 
 <Decryptor />
-
-Unfortunately, I did not get very far with my manual decryption attempts, but you are welcome to try!
 
 ## Computational decryption
 
@@ -177,7 +177,9 @@ At this point, I asked Claude Opus 5.5 to teach me some computational decryption
 
 ### Simulated annealing with quadgram scoring
 
-[Simulated annealing](https://en.wikipedia.org/wiki/Simulated_annealing) is a probabilistic algorithm for optimizing a given function. It starts with a random candidate solution, and iteratively tries to make small moves to other candidate solutions to try to find the optimum. In general, the algorithm tries to move to candidate solutions that improve the score it's trying to optimize, but will sometimes allow switching to worse candidates for exploring different parts of the solution space, especially early on in the process.
+[Simulated annealing](https://en.wikipedia.org/wiki/Simulated_annealing) is a probabilistic algorithm for optimizing a given function. It starts with a random candidate solution, and iteratively tries to make small moves to other candidate solutions to try to find the optimum. 
+
+In general, the algorithm tries to move to candidate solutions that improve the score it's trying to optimize, but will sometimes allow switching to worse candidates for exploring different parts of the solution space, especially early on in the process.
 
 To use this algorithm, we need:
 
@@ -189,7 +191,7 @@ To use this algorithm, we need:
 
 This one is simple, every unique mapping from symbols to letters is a candidate solution.
 
-Remember that there are 22 unique symbols on the transcribed panel but most languages have more letters than that, so any candidate solution will have some unused letters.
+Note that there are 22 unique symbols on the transcribed panel but most languages have more letters than that, so any candidate solution will have some unused letters.
 
 <CandidateKey />
 
@@ -206,13 +208,13 @@ Here are two potential small moves we can imagine between candidate solutions:
 
 To evaluate how good a candidate solution is, we need to measure how much the text we obtain using that solution looks like readable text in a language.
 
-This is where quadgrams come in. A quadgram (aka 4-gram) is any continuous sequence of four characters in a text.
+This is where quadgrams come in. A quadgram (a.k.a. 4-gram) is any continuous sequence of four characters in a text.
 
 If a candidate solution leads to many quadgrams that we often see in real human texts, the candidate gets a good score. If it leads to many quadgrams that are very rare in real texts, the candidate gets a bad score.
 
 To be able to use this technique, we need to either find quadgram statistics online for languages we want to check, or we need to estimate these frequencies ourselves by downloading a corpus of text and counting. Claude suggested we could just download a few Wikipedia pages and do our own counting.
 
-Using those self-counted statistics, here is how the scoring might look for a completely random candidate solution:
+Using self-counted statistics for English, here is how the scoring might look for a completely random candidate solution:
 
 <ScoringDemo candidate="random" />
 
@@ -320,7 +322,7 @@ For example, I learned from it that this piece is titled *Jali*, inspired by an 
 
 This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone mention it before, and my searches online didn't bring up any articles or videos talking about it either.
 
-Please [write to me](mailto:dotekin@gmail.com) if you feel like discussing anything about this installation or my write-up, especially if you've seen this cryptogram, thought about it, or solved it before!
+Please [write to me](mailto:dotekin@gmail.com) if you feel like discussing anything about this work or my write-up, especially if you've seen this cryptogram, thought about it, or solved it before!
 
 In any case, I hope this post will satisfy the curiosity of others who have seen it before and wondered like me.
 

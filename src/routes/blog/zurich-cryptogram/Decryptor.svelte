@@ -1,7 +1,11 @@
 <script>
 	import { PANEL_1 } from './panel1.js';
 
-	let { text = PANEL_1 } = $props();
+	let { text = PANEL_1, startOpen = false } = $props();
+
+	// Hidden behind a button by default; the letters typed so far stay when it's hidden again.
+	let open = $state(startOpen);
+	const id = 'decryptor-lines';
 
 	// Parse into rows -> words -> tokens. Symbols get a running index so we can move focus between them.
 	// Each line is reversed, since we assume we're seeing the text mirrored from outside the building.
@@ -29,7 +33,7 @@
 
 	let key = $state({}); // symbol -> letter
 	let active = $state(null); // symbol of the focused box
-	const inputs = [];
+	const inputs = $state([]); // the input boxes, filled in by bind:this when the decryptor is open
 
 	const assigned = $derived(Object.keys(key).length);
 	// Letters given to more than one symbol, so they can be flagged.
@@ -72,13 +76,22 @@
 	}
 </script>
 
-<div class="decryptor">
+<div class="decryptor" class:open>
 	<div class="toolbar">
-		<span>{assigned} / {symbolCount} symbols assigned</span>
-		<button onclick={() => (key = {})} disabled={assigned === 0}>Reset</button>
+		<button class="toggle" aria-expanded={open} aria-controls={id} onclick={() => (open = !open)}>
+			<span class="chevron" aria-hidden="true">▸</span>
+			{open ? 'Hide the decryptor' : 'Open the decryptor'}
+		</button>
+		{#if open}
+			<span class="count">{assigned} / {symbolCount} symbols assigned</span>
+			<button class="reset" onclick={() => (key = {})} disabled={assigned === 0}>Reset</button>
+		{:else if assigned > 0}
+			<span class="count">{assigned} / {symbolCount} symbols assigned</span>
+		{/if}
 	</div>
 
-	<div class="lines">
+	{#if open}
+	<div class="lines" {id}>
 		{#each rows as row}
 			{#if row}
 				<div class="row">
@@ -117,6 +130,7 @@
 			{/if}
 		{/each}
 	</div>
+	{/if}
 </div>
 
 <style>
@@ -132,11 +146,36 @@
 
 	.toolbar {
 		display: flex;
-		justify-content: space-between;
+		flex-wrap: wrap;
 		align-items: center;
-		margin-bottom: 12px;
+		gap: 8px 16px;
 		font-size: 14px;
 		color: var(--muted);
+	}
+
+	.open .toolbar {
+		margin-bottom: 12px;
+	}
+
+	/* Count in the middle, Reset on the right. */
+	.count {
+		flex: 1;
+		text-align: center;
+	}
+
+	.toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.chevron {
+		display: inline-block;
+		transition: transform 0.15s;
+	}
+
+	.open .chevron {
+		transform: rotate(90deg);
 	}
 
 	button {
@@ -230,6 +269,17 @@
 	@media (max-width: 600px) {
 		.decryptor {
 			padding: 8px;
+		}
+
+		/* Toggle and Reset on the first line, the count under them. */
+		.reset {
+			margin-left: auto;
+		}
+
+		.count {
+			order: 3;
+			flex-basis: 100%;
+			text-align: left;
 		}
 
 		.row {
