@@ -283,7 +283,7 @@ Specifically, they contain the passages on the four ages from verses 89 to 150, 
 
 Decrypting these panels allows us to answer one of the initial mysteries: the vertical bars on panels 2-6 generally indicate verse endings, since one verse of the poem doesn't always fit on one line on the panels. One additional vertical bar is used in panel 3 in the middle of a verse to emphasize the transition from the Bronze Age to the Iron Age.
 
-It is a mostly accurate encryption of the text, although it does have a handful of deviations that are likely to be small errors / typos. For example: a vertical bar is missing at the end of verse 145, a couple of words are missing a letter, and a couple of uppercase i characters got swapped with lowercase l characters.
+It is a mostly accurate encryption of the text, although it does have a handful of deviations that are possible typos. For example: a vertical bar is missing at the end of verse 145, a couple of words are missing a letter, and a couple of uppercase i characters got swapped with lowercase l characters.
 
 Below is a full decryption of these panels (flipped, going from panel 6 to panel 2).
 
@@ -337,7 +337,6 @@ Thanks to Walder Wyss and Urs Beat Roth for this fun puzzle!
     @media (min-width: 768px) {
         .photo {
             flex-basis: 72%;
-            scroll-snap-align: start;
         }
     }
 
