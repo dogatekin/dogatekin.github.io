@@ -2,7 +2,7 @@
     import Meta from '$lib/Meta.svelte';
 </script>
 
-<Meta title="Doga Tekin | Loops" description="Animated loops by Doga Tekin." />
+<Meta title="Doga Tekin | Loops" description="Animated loops by Doga Tekin." image="/og/loops.png" />
 
 # Loops
 

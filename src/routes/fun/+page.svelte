@@ -7,7 +7,7 @@
 	import { base } from '$app/paths';
 </script>
 
-<Meta title="Doga Tekin | Fun" description="Fun things on Doga Tekin's website." />
+<Meta title="Doga Tekin | Fun" description="Fun things on Doga Tekin's website." image="/og/fun.png" />
 
 <div class="content">
 	<h1>Fun</h1>
