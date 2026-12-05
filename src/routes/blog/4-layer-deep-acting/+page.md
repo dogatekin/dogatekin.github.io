@@ -8,10 +8,13 @@ date: '2026-07-19'
 </svelte:head>
 
 <script>
+    import PostDate from '$lib/PostDate.svelte';
     import Quote from '$lib/Quote.svelte';
 </script>
 
 # {title}
+
+<PostDate {date} />
 
 1-layer-deep acting is an actor acting as a character.
 

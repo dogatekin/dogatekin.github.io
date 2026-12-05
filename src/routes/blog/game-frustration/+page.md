@@ -1,5 +1,6 @@
 ---
 title: Frustration in Hollow Knight and Celeste
+date: '2020-08-07'
 ---
 
 <svelte:head>
@@ -8,11 +9,14 @@ title: Frustration in Hollow Knight and Celeste
 </svelte:head>
 
 <script>
+    import PostDate from '$lib/PostDate.svelte';
     import YouTube from '$lib/YouTube.svelte';
     import Quote from '$lib/Quote.svelte';
 </script>
 
 # {title}
+
+<PostDate {date} />
 
 ![cover](./assets/cover.png)
 

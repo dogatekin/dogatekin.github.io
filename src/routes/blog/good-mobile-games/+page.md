@@ -1,5 +1,6 @@
 ---
 title: Actually good mobile games
+date: '2021-02-07'
 ---
 
 <svelte:head>
@@ -7,7 +8,13 @@ title: Actually good mobile games
 	<base target="_blank">
 </svelte:head>
 
+<script>
+    import PostDate from '$lib/PostDate.svelte';
+</script>
+
 # {title}
+
+<PostDate {date} />
 
 Mobile gaming is big, and it's only going to keep growing. It already accounts for [more than half of the total gaming revenue worldwide](https://www.statista.com/topics/1906/mobile-gaming/). Unfortunately, I find myself feeling quite cynical about mobile games these days as so many of them are filled to the brim with advertisements and micro-transactions.
 

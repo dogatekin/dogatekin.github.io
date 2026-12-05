@@ -7,7 +7,13 @@ date: '2023-10-10'
     <title>Doga Tekin on Video Essayists</title>
 </svelte:head>
 
+<script>
+    import PostDate from '$lib/PostDate.svelte';
+</script>
+
 # {title}
+
+<PostDate {date} />
 
 I spend a substantial amount of my time online watching video essays on YouTube. These are some of my favorite essayists and a few recommendations from each one's catalogue.
 

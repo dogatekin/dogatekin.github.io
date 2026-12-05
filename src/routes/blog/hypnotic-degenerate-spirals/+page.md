@@ -4,6 +4,7 @@ date: "2021-05-07"
 ---
 
 <script>
+	import PostDate from '$lib/PostDate.svelte';
 	import P5 from 'p5-svelte';
 	import Quote from '$lib/Quote.svelte';
 
@@ -36,6 +37,8 @@ date: "2021-05-07"
 </div>
 
 # {title}
+
+<PostDate {date} />
 
 <P5 sketch={cover} parentDivStyle=''/>
 

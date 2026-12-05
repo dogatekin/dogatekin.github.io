@@ -9,7 +9,13 @@ date: '2023-10-01'
 
 </svelte:head>
 
+<script>
+    import PostDate from '$lib/PostDate.svelte';
+</script>
+
 # {title}
+
+<PostDate {date} />
 
 There are countless ways to implement an Artificial Intelligence (AI) to achieve a given task, such as playing a game.
 This post is an exploration of a few approaches.

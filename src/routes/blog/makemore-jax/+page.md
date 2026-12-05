@@ -4,6 +4,7 @@ date: '2023-04-25'
 ---
 
 <script>
+    import PostDate from '$lib/PostDate.svelte';
     import Tabs from '$lib/Tabs.svelte';
     import { base } from '$app/paths';
     import './assets/atom-dark.css';
@@ -21,6 +22,8 @@ date: '2023-04-25'
 </svelte:head>
 
 # {title}
+
+<PostDate {date} />
 
 [JAX](https://github.com/google/jax) is a cool machine learning framework from Google.
 Language models (LMs) are the family of models that include ChatGPT and GPT-4, which have taken the machine learning world by storm.

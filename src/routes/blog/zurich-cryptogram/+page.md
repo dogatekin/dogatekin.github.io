@@ -1,5 +1,5 @@
 ---
-title: Cracking a cryptogram I found next to a Zürich tram stop
+title: Cracking a cryptogram I found in Zürich
 date: '2026-12-10'
 ---
 
@@ -8,6 +8,7 @@ date: '2026-12-10'
 </svelte:head>
 
 <script>
+    import PostDate from '$lib/PostDate.svelte';
     import Decryptor from './Decryptor.svelte';
     import CandidateKey from './CandidateKey.svelte';
     import MoveDemo from './MoveDemo.svelte';
@@ -29,6 +30,8 @@ date: '2026-12-10'
 </script>
 
 # {title}
+
+<PostDate {date} />
 
 If you ever find yourself at the Höschgasse tram stop in Zürich ([Google Street View link](https://maps.app.goo.gl/zdNsQf8ge4PMLmuo8)), you might notice some strange symbols inside the office building next to you.
 
