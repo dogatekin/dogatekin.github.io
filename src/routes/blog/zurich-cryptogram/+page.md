@@ -307,9 +307,9 @@ As we go alphabetically through the [ISO basic Latin alphabet](https://en.wikipe
 
 Within a corner group, we can see the letters are sorted by (right height, left height) pairs, or if we were looking at the symbols from the inside they would be sorted by (left height, right height) pairs.
 
-With my transcription, each group goes 21, 31, 12, 32, 42, 13, 23, 43, 24 where it's hard to see the sorting. If we had transcribed the flipped inside-view versions though, the groups would go from smallest number to biggest number: 12, 13, 21, 23, 24, 31, 32, 34, 42.
+You can flip to the inside view in the visualization above to see that if we transcribed the symbols from the inside, the numbers within each group would go from smallest to largest: 12, 13, 21, 23, 24, 31, 32, 34, 42.
 
-It seems another restriction the artist decided to impose on the symbols was that there should not be any symbols going from height 4 to height 1 or vice versa, explaining the lack of any 41 and 14 in the alphabet.
+It seems the artist decided to avoid symbols going from height 4 to height 1 or vice versa, explaining the lack of any 41 and 14 in the alphabet.
 
 Knowing this system, we are also able to figure out how the letters that don't appear in the panels (J, K, W) would look as symbols.
 

@@ -15,27 +15,50 @@
 	// Letters never seen on any panel. Their slots are implied by the order of the others
 	// (L sits two columns after I; W follows V), so their symbols are predicted, not seen.
 	const PREDICTED = new Set(['J', 'K', 'W']);
+
+	// Seen from inside the building every symbol is mirrored: the thick gap moves to the other
+	// side (A<->B, C<->D) and the left and right heights swap. The column order doesn't change,
+	// but read from inside it becomes plain ascending order.
+	const MIRROR = { A: 'B', B: 'A', C: 'D', D: 'C' };
+	const mirrorCode = (code) => MIRROR[code[0]] + code[2] + code[1];
+
+	let inside = $state(false);
 </script>
 
 <figure>
-	<div class="panel">
+	<div class="view" role="group" aria-label="Viewpoint">
+		<button aria-pressed={!inside} onclick={() => (inside = false)}>Outside view</button>
+		<button aria-pressed={inside} onclick={() => (inside = true)}>Inside view</button>
+	</div>
+
+	<div class="panel" class:inside>
 		<div class="grid">
 			<div class="corner-head"></div>
 			{#each PAIRS as pair}
-				<div class="col-head">{pair}</div>
+				<!-- The two digits trade places when the view flips. -->
+				<div class="col-head" aria-label={inside ? pair[1] + pair[0] : pair}>
+					<span class="digit first" aria-hidden="true">{pair[0]}</span><span
+						class="digit second"
+						aria-hidden="true">{pair[1]}</span
+					>
+				</div>
 			{/each}
 
-			{#each ROWS as row}
-				<div class="row-head">{row.corner}</div>
+			{#each ROWS as row, r}
+				<div class="row-head">
+					{#key inside}<span class="corner">{inside ? MIRROR[row.corner] : row.corner}</span>{/key}
+				</div>
 				{#each PAIRS as pair, i}
 					{@const letter = row.letters[i]}
+					{@const code = row.corner + pair}
 					{#if letter}
 						<div
 							class="cell"
 							class:predicted={PREDICTED.has(letter)}
-							title="{row.corner}{pair}"
+							title={inside ? mirrorCode(code) : code}
+							style:--order={r + i}
 						>
-							<Glyph code="{row.corner}{pair}" />
+							<div class="glyph"><Glyph {code} /></div>
 							<span class="letter">{letter}</span>
 						</div>
 					{:else}
@@ -56,6 +79,37 @@
 		margin: 2rem 0;
 		-webkit-text-size-adjust: 100%;
 		text-size-adjust: 100%;
+	}
+
+	/* Outside / inside switch. */
+	.view {
+		display: flex;
+		justify-content: center;
+		margin-bottom: 0.75rem;
+	}
+
+	.view button {
+		font: inherit;
+		font-size: 0.85rem;
+		padding: 4px 14px;
+		color: var(--primary);
+		background: none;
+		border: 1px solid var(--card-bg);
+		cursor: pointer;
+	}
+
+	.view button:first-child {
+		border-radius: 4px 0 0 4px;
+	}
+
+	.view button:last-child {
+		border-left: none;
+		border-radius: 0 4px 4px 0;
+	}
+
+	.view button[aria-pressed='true'] {
+		background: var(--tag-bg);
+		border-color: var(--accent);
 	}
 
 	/* Coloured like the real panels, as in the other figures. */
@@ -101,6 +155,60 @@
 
 	.cell :global(svg) {
 		width: 30px;
+	}
+
+	/* Turned over like a cutout seen from the other side, in a wave across the grid. */
+	.glyph {
+		transform: perspective(200px) rotateY(0deg);
+		transition: transform 0.6s ease-in-out;
+		transition-delay: calc(var(--order) * 40ms);
+	}
+
+	.inside .glyph {
+		transform: perspective(200px) rotateY(180deg);
+	}
+
+	.col-head {
+		white-space: nowrap;
+	}
+
+	.digit {
+		display: inline-block;
+		transition: transform 0.5s ease-in-out 0.3s;
+	}
+
+	.inside .digit.first {
+		transform: translateX(1ch);
+	}
+
+	.inside .digit.second {
+		transform: translateX(-1ch);
+	}
+
+	.inside .col-head {
+		opacity: 0.9;
+	}
+
+	.corner {
+		display: inline-block;
+		animation: fade-in 0.5s ease-in-out;
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.glyph,
+		.digit {
+			transition: none;
+		}
+
+		.corner {
+			animation: none;
+		}
 	}
 
 	.letter {
