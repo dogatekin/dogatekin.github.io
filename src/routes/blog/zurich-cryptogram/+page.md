@@ -44,7 +44,7 @@ If you spend some time looking at these symbols, like I did, you might notice:
 
 This makes it very likely that we are looking at a [cryptogram](https://en.wikipedia.org/wiki/Cryptogram), a type of puzzle where some originally readable text (called the *plaintext*) is encrypted via various methods to obtain a seemingly unreadable version of it (called the *ciphertext*).
 
-I want to walk you through my journey of cracking it and uncovering the original text, which will also reveal the artist behind it and how it came to be installed in this office building that belongs to a Zürich law firm called Walder Wyss.
+I want to walk you through my journey of cracking it and uncovering the original text, which will also reveal the artist behind it and how it came to be installed in this office of Swiss law firm Walder Wyss.
 
 If you instead want to try your hand at cracking it yourself, you can find the pictures of the 6 panels below, before the spoilers start!
 
@@ -306,6 +306,12 @@ With my transcription, each group goes 21, 31, 12, 32, 42, 13, 23, 43, 24 where 
 It seems another restriction the artist decided to impose on the symbols was that there should not be any symbols going from height 4 to height 1 or vice versa, explaining the lack of any 41 and 14 in the alphabet.
 
 Knowing this system, we are also able to figure out how the letters that don't appear in the panels (J, K, W) would look as a symbol.
+
+## Additional reading
+
+If this sparked your interest, you can learn more about this work and its artist in [this 2025 book](https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694) called "Die Liebe zur Geometrie" or "The Love of Geometry".
+
+For example, I learned from it that this piece is titled *Jali*, inspired by an [Indian architectural element of the same name](https://en.wikipedia.org/wiki/Jali)!
 
 ## Closing thoughts
 
