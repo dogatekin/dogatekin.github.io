@@ -70,7 +70,7 @@ Sorry about the glares and reflections, these are the best photos I could take o
 
 On every panel, the text is right-justified. The punctuation spacing seemingly also indicates a right-to-left reading order. 
 
-On closer inspection, you can notice that the symbols are 3D cutouts from the panels, implying they would also be visible from inside the building. So it might be written left-to-right for viewers inside the building, we are just looking at it flipped!
+On closer inspection, you can notice that the symbols are 3D cutouts from the panels, implying they would also be visible from inside the building. So it might be written left-to-right for viewers inside the building but we are just looking at it flipped!
 
 I assumed this was the case, as left-to-right writing is much more common. Under this assumption, Panel 6 is the start and Panel 1 is the end.
 
@@ -82,7 +82,7 @@ If you focus on, e.g., the first panel, you'll see a lot of long words and not m
 
 On all panels except the first, there are thin vertical bars scattered around. These don't have wiggly lines like the other symbols.
 
-They don't seem to be punctuation, as we already have those. They also don't seem to act as line breaks or paragraph endings, as we can see emtpy lines serving that purpose on several panels.
+They don't seem to be punctuation, as we already have those. They also don't seem to act as line breaks or paragraph endings, as we can see empty lines serving that purpose on several panels.
 
 This remained a mystery for me until I cracked the whole thing, but perhaps you can already start guessing what they represent?
 
@@ -104,7 +104,7 @@ Let's stare at a few symbols together and come up with a way to transcribe them:
 
 There are two ways to "see" each symbol:
 
-1. two differently-sized L-shaped black polygons "facing" each other,
+1. two L-shaped black polygons of different sizes "facing" each other,
 2. or some white line segments "on top of" what would normally be a black rectangle.
 
 To me it's easier to see each symbol as a path of white line segments on top of a black rectangle canvas. Here is what I notice:
@@ -165,7 +165,7 @@ I'll sometimes go back to using the symbols below because they look nicer, but k
 
 ## Interactive decryption
 
-One thing we can try at this point, is to just attempt decrypting manually. Any coding agent is good enough to build a simple interactive tool for us to play with.
+One thing we can try at this point is to just attempt decrypting manually. Any coding agent is good enough to build a simple interactive tool for us to play with.
 
 Unfortunately, I did not get very far with my manual decryption attempts, but you are welcome to give it a try below! Note that I also flipped the panel so we can see it in the order I assumed it should be read.
 
@@ -224,7 +224,7 @@ And here is how a better candidate closer to the true solution (THE TRAM IS HERE
 
 Note that spaces also count as characters when checking quadgrams, this lets us capture popular word starts and word endings, in addition to common small words.
 
-The mathematical details of why all the scores are negative are out of the scope of this post, the important takeaway is that common quadgrams get better scores and rare ones are penalized!
+The mathematical details of why all the scores are negative are out of the scope of this post. The important takeaway is that common quadgrams get better scores and rare ones are penalized!
 
 ### Attempt 1: German
 
@@ -271,14 +271,14 @@ Here are some things we can learn from it:
 **"By order of Silvanus and Albanus, legal experts of Zürich."**
 - Silvanus comes from "silva" which means "forest" in Latin. In German it would be Wald.
 - Albanus comes from "alba" which means "white" in Latin. In German it would be Weiss (or Wiis in Swiss German).
-- As I mentioned at the beginning, the building belongs to the law firm [Walder Wyss](https://de.wikipedia.org/wiki/Walder_Wyss)! The name comes from two of its founders Ernst Walder (Silvanus) and Hans B. Wyss (Albanus).
+- As I mentioned at the beginning, the building belongs to the law firm [Walder Wyss](https://de.wikipedia.org/wiki/Walder_Wyss)! The name comes from two of its founders, Ernst Walder (Silvanus) and Hans B. Wyss (Albanus).
 
 **"Ursus Beatus Ruber ... rendered ... in cryptographic script with great ingenuity."**
 - Ruber means "red" in Latin, which would be Rot in German. So we could translate this name to Urs Beat Rot.
 - [Urs Beat Roth](https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694) is a Swiss architect and artist who describes himself as a "geometry engineer". We found our artist!
 
 **"drawing on the first book of P. Ovidius Naso's Metamorphoses"**
-- [Metamorphoses](https://en.wikipedia.org/wiki/Metamorphoses) is (apparently) a Latin poem from 8 CE by the roman poet [Ovid](https://en.wikipedia.org/wiki/Ovid). This gives us a pretty big hint that the other panels will be encrypted versions of parts of this poem. I'll talk more about those below!
+- [Metamorphoses](https://en.wikipedia.org/wiki/Metamorphoses) is (apparently) a Latin poem from 8 CE by the Roman poet [Ovid](https://en.wikipedia.org/wiki/Ovid). This gives us a pretty big hint that the other panels will be encrypted versions of parts of this poem. I'll talk more about those below!
 
 ## The other panels
 
@@ -288,7 +288,7 @@ Specifically, they contain the passages on the four ages from verses 89 to 150, 
 
 Decrypting these panels allows us to answer one of the initial mysteries: the vertical bars on panels 2-6 generally indicate verse endings, since one verse of the poem doesn't always fit on one line on the panels. One additional vertical bar is used in panel 3 in the middle of a verse to emphasize the transition from the Bronze Age to the Iron Age.
 
-It is a mostly accurate encryption of the text, although it does have a handful of deviations that are possible typos. For example: a vertical bar is missing at the end of verse 145, a couple of words are missing a letter, and a couple of uppercase i characters got swapped with lowercase l characters.
+It is a mostly accurate encryption of the text, although it does have a handful of deviations that are possible typos. For example: a vertical bar is missing at the end of verse 145, a couple of words are missing a letter, and a couple of uppercase I characters got swapped with lowercase l characters.
 
 Below is a full decryption of these panels (flipped, going from panel 6 to panel 2).
 
@@ -310,7 +310,7 @@ With my transcription, each group goes 21, 31, 12, 32, 42, 13, 23, 43, 24 where 
 
 It seems another restriction the artist decided to impose on the symbols was that there should not be any symbols going from height 4 to height 1 or vice versa, explaining the lack of any 41 and 14 in the alphabet.
 
-Knowing this system, we are also able to figure out how the letters that don't appear in the panels (J, K, W) would look as a symbol.
+Knowing this system, we are also able to figure out how the letters that don't appear in the panels (J, K, W) would look as symbols.
 
 ## Additional reading
 
