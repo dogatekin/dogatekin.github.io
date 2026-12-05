@@ -1,10 +1,10 @@
 ---
-title: Decoding a cryptogram I found next to a Zürich tram stop
+title: Cracking a cryptogram I found next to a Zürich tram stop
 date: '2026-12-10'
 ---
 
 <svelte:head>
-    <title>Decoding a Cryptogram in Zürich</title>
+    <title>Cracking a Cryptogram in Zürich</title>
 </svelte:head>
 
 <script>
@@ -16,6 +16,8 @@ date: '2026-12-10'
     import HiddenMessage from './HiddenMessage.svelte';
     import SymbolAnatomy from './SymbolAnatomy.svelte';
     import SymbolAlphabet from './SymbolAlphabet.svelte';
+    import PanelTexts from './PanelTexts.svelte';
+    import Carousel from './Carousel.svelte';
     import panel1 from './assets/1.webp';
     import panel2 from './assets/2.webp';
     import panel3 from './assets/3.webp';
@@ -42,20 +44,20 @@ If you spend some time looking at these symbols, like I did, you might notice:
 
 This makes it very likely that we are looking at a [cryptogram](https://en.wikipedia.org/wiki/Cryptogram), a type of puzzle where some originally readable text (called the *plaintext*) is encrypted via various methods to obtain a seemingly unreadable version of it (called the *ciphertext*).
 
-I want to walk you through my journey of decoding it and uncovering the original text, which will also reveal the artist behind it and how it came to be installed in this office building that belongs to a Zürich law firm called Walder Wyss.
+I want to walk you through my journey of cracking it and uncovering the original text, which will also reveal the artist behind it and how it came to be installed in this office building that belongs to a Zürich law firm called Walder Wyss.
 
 If you instead want to try your hand at cracking it yourself, you can find the pictures of the 6 panels below, before the spoilers start!
 
 ## The panels
 
-<div class="carousel">
+<Carousel label="photo">
     {#each panels as src, i}
-        <figure>
+        <figure class="photo">
             <img {src} alt="Panel {i + 1}" loading="lazy"/>
             <figcaption>Panel {i + 1}</figcaption>
         </figure>
     {/each}
-</div>
+</Carousel>
 
 Sorry about the glares and reflections, these are the best photos I could take on the day!
 
@@ -249,6 +251,8 @@ In Latin, here is what this panel says:
 >
 > Anno Domini MMXV
 
+Note that on the panel some line breaks appear in the middle of words, such as meta-morphoseon and saga-citate, but they are merged back into single words above to obtain valid Latin.
+
 This is a translation from Claude (Google Translate gives back something similar):
 
 > By order of Silvanus and Albanus, legal experts of Zürich, Ursus Beatus Ruber, drawing on the first book of P. Ovidius Naso's Metamorphoses, rendered those fabled four ages of the world in cryptographic script with great ingenuity.
@@ -271,9 +275,19 @@ Here are some things we can learn from it:
 **"drawing on the first book of P. Ovidius Naso's Metamorphoses"**
 - [Metamorphoses](https://en.wikipedia.org/wiki/Metamorphoses) is (apparently) a Latin poem from 8 CE by the roman poet [Ovid](https://en.wikipedia.org/wiki/Ovid). This gives us a pretty big hint that the other panels will be encrypted versions of parts of this poem. I'll talk more about those below!
 
-
 ## The other panels
 
+The other panels can be solved in the same way, and as indicated by the colophon, they turn out to be an encrypted version of a part of [Metamorphoseon I](https://www.thelatinlibrary.com/ovid/ovid.met1.shtml).
+ 
+Specifically, they contain the passages on the four ages from verses 89 to 150, starting with "Aurea prima sata est aetas, quae vindice nullo," on panel 6 and ending with "ultima caelestum terras Astraea reliquit." on panel 2.
+
+Decrypting these panels allows us to answer one of the initial mysteries: the vertical bars on panels 2-6 generally indicate verse endings, since one verse of the poem doesn't always fit on one line on the panels. One additional vertical bar is used in panel 3 in the middle of a verse to emphasize the transition from the Bronze Age to the Iron Age.
+
+It is a mostly accurate encryption of the text, although it does have a handful of deviations that are likely to be small errors / typos. For example: a vertical bar is missing at the end of verse 145, a couple of words are missing a letter, and a couple of uppercase i characters got swapped with lowercase l characters.
+
+Below is a full decryption of these panels (flipped, going from panel 6 to panel 2).
+
+<PanelTexts />
 
 ## The symbol alphabet
 
@@ -281,7 +295,7 @@ After decrypting the whole text, this is the mapping we find between symbols and
 
 <SymbolAlphabet />
 
-It turns out there is a system after all to how the substitution of letters to symbols was made.
+It turns out there is a system to how the substitution of letters to symbols was made.
 
 As we go alphabetically through the [ISO basic Latin alphabet](https://en.wikipedia.org/wiki/ISO_basic_Latin_alphabet), the first letters all have the vertical line at corner D, the next set of letters at corner C, then A, then B.
 
@@ -295,30 +309,25 @@ Knowing this system, we are also able to figure out how the letters that don't a
 
 ## Closing thoughts
 
-This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone mention it before, and my searches online didn't bring up anything talking about it either.
+This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone mention it before, and my searches online didn't bring up any articles or videos talking about it either.
 
-Please [write to me](mailto:dotekin@gmail.com) if you feel like discussing anything about this installation and my write-up, especially if you've seen this cryptogram, thought about it, or solved it before!
+Please [write to me](mailto:dotekin@gmail.com) if you feel like discussing anything about this installation or my write-up, especially if you've seen this cryptogram, thought about it, or solved it before!
 
-In any case, I hope this post will satisfy the curiosity of others who have seen it before and wondered like me!
+In any case, I hope this post will satisfy the curiosity of others who have seen it before and wondered like me.
+
+Thanks to Walder Wyss and Urs Beat Roth for this fun puzzle!
 
 <HiddenMessage />
 
 <style>
-    .carousel {
-        display: flex;
-        gap: 1rem;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 0.5rem;
-    }
-
-    .carousel figure {
+    /* The photos of the panels, in a Carousel */
+    .photo {
         flex: 0 0 85%;
         margin: 0;
         scroll-snap-align: center;
     }
 
-    .carousel img {
+    .photo img {
         width: 100%;
         height: auto;
         margin: 0;
@@ -326,7 +335,7 @@ In any case, I hope this post will satisfy the curiosity of others who have seen
     }
 
     @media (min-width: 768px) {
-        .carousel figure {
+        .photo {
             flex-basis: 72%;
             scroll-snap-align: start;
         }
