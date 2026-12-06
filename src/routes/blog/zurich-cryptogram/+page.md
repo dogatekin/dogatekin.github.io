@@ -1,6 +1,6 @@
 ---
 title: Cracking a cryptogram I found in Zürich
-date: '2026-12-10'
+date: '2026-12-08'
 description: "Cracking a cryptogram I found in an office window next to a Zürich tram stop."
 ---
 
@@ -37,13 +37,13 @@ description: "Cracking a cryptogram I found in an office window next to a Züric
 If you ever find yourself at the Höschgasse tram stop in Zürich ([Google Street View link](https://maps.app.goo.gl/zdNsQf8ge4PMLmuo8)), you might notice some strange symbols inside the office building next to you.
 
 <figure>
-    <img src="./assets/hoschgasse.png" alt="Höschgasse Street View"/>
+    <img src="./assets/hoschgasse.png" alt="Höschgasse Street View" width="1243" height="565"/>
     <figcaption>The strange symbols in question, courtesy of Google Street View.</figcaption>
 </figure>
 
 If you spend some time looking at these symbols, like I did, you might notice:
-- the symbols are grouped into chunks of a few symbols at a time like words,
-- many symbols are repeated across the text, as letters would,
+- the symbols are grouped into chunks like words,
+- many symbols repeat across the text, as letters would,
 - and there are even punctuation marks scattered around.
 
 This makes it very likely that we are looking at a [cryptogram](https://en.wikipedia.org/wiki/Cryptogram), a type of puzzle where some originally readable text (called the *plaintext*) is encrypted via various methods to obtain a seemingly unreadable version of it (called the *ciphertext*).
@@ -57,7 +57,7 @@ If you instead want to try your hand at cracking it yourself, you can find the p
 <Carousel label="photo">
     {#each panels as src, i}
         <figure class="photo">
-            <img {src} alt="Panel {i + 1}" loading="lazy"/>
+            <img {src} alt="Panel {i + 1}" width="1600" height="1200" loading="lazy"/>
             <figcaption>Panel {i + 1}</figcaption>
         </figure>
     {/each}
@@ -73,7 +73,7 @@ On every panel, the text is right-justified. The punctuation spacing seemingly a
 
 On closer inspection, you can notice that the symbols are 3D cutouts from the panels, implying they would also be visible from inside the building. So it might be written left-to-right for viewers inside the building but we are just looking at it flipped!
 
-I assumed this was the case, as left-to-right writing is much more common. Under this assumption, Panel 6 is the start and Panel 1 is the end.
+I assumed this was the case, as left-to-right writing is much more common in Switzerland. Under this assumption, Panel 6 is the start and Panel 1 is the end.
 
 ### Word lengths
 
@@ -233,13 +233,15 @@ Being in Zürich and given the long words in the panel, the first natural langua
 
 The quadgram statistics again came from a few Wikipedia pages in German. Popular quadgrams include a lot of three-letter word + space combinations, such as `␣der` and `und␣` in addition to common German letter sequences like `isch` and `chen`.
 
-Below you can try the simulated annealing algorithm starting from different random candidate solutions.
+Below you can try the simulated annealing algorithm starting from different random candidate solutions. 
+
+Note that due to the way our quadgram scoring works, even good candidate solutions and the true solution will have negative scores. The important thing to check is whether the algorithm always converges to the same solution and whether that solution is valid readable text!
 
 <Annealer lang="de" />
 
 You'll notice that each attempt converges to a separate solution, often around a similar score range. The lucky outputs look like almost readable text, but definitely not actual German.
 
-Even though this attempt didn't lead to a solution, it can still lead us in the right direction! Did you notice suffixes like `-orum`, `-us`, and `-as` in many of the attempts? Maybe this is a sign to try another language?
+Even though this attempt didn't lead to a solution, it can still lead us in the right direction! Did you notice suffixes like `-orum`, `-us`, and `-as` in many of the runs or a general Latin language vibe? Maybe this is a sign to change the language?
 
 ### Attempt 2: Latin
 
@@ -263,7 +265,7 @@ This is a translation from Claude (Google Translate gives back something similar
 
 > By order of Silvanus and Albanus, legal experts of Zürich, Ursus Beatus Ruber, drawing on the first book of P. Ovidius Naso's Metamorphoses, rendered those fabled four ages of the world in cryptographic script with great ingenuity.
 >
-> In the year of our Lord 2015
+> In the year of the Lord 2015
 
 As we expected, this Panel 1 is indeed the last part of the text, and in fact turns out to be the [colophon](https://en.wikipedia.org/wiki/Colophon_(publishing)), which tells us about the cryptogram itself! 
 
