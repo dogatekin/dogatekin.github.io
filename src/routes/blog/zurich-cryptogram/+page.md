@@ -300,17 +300,19 @@ Below is a full decryption of these panels (flipped, going from panel 6 to panel
 
 ## The symbol alphabet
 
-After decrypting the whole text, this is the mapping we find between symbols and actual letters, laid out in a grid according to my transcription technique:
+After decrypting the whole text, below is the mapping we find between symbols and actual letters, laid out in a grid according to my transcription technique. 
+
+I also added an option to "flip" to the inside view of the symbols (which also changes the codenames of the symbols to what they would be if we transcribed them from the inside).
 
 <SymbolAlphabet />
 
-It turns out there is a system to how the substitution of letters to symbols was made.
+It turns out there is a system to how the substitution of letters to symbols was made, and it's even clearer to see from the inside view.
 
-As we go alphabetically through the [ISO basic Latin alphabet](https://en.wikipedia.org/wiki/ISO_basic_Latin_alphabet), the first letters all have the vertical line at corner D, the next set of letters at corner C, then A, then B.
+As we go alphabetically through the [ISO basic Latin alphabet](https://en.wikipedia.org/wiki/ISO_basic_Latin_alphabet), the first letters all have the vertical line at corner D, the next set of letters at corner C, then A, then B. If you are looking at the inside view, it goes C→D→B→A instead.
 
-Within a corner group, we can see the letters are sorted by (right height, left height) pairs, or if we were looking at the symbols from the inside they would be sorted by (left height, right height) pairs.
+Within a corner group, we can see the letters are sorted by (right height, left height) pairs from the outside, or by (left height, right height) pairs from the inside.
 
-You can flip to the inside view in the visualization above to see that if we transcribed the symbols from the inside, the numbers within each group would go from smallest to largest: 12, 13, 21, 23, 24, 31, 32, 34, 42.
+This means that from the inside view, the numbers within each group actually go from smallest to largest: 12, 13, 21, 23, 24, 31, 32, 34, 42.
 
 It seems the artist decided to avoid symbols going from height 4 to height 1 or vice versa, explaining the lack of any 41 and 14 in the alphabet.
 
@@ -318,7 +320,9 @@ Knowing this system, we are also able to figure out how the letters that don't a
 
 ## Additional reading
 
-If this sparked your interest, you can learn more about this work and its artist in [this 2025 book](https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694) called "Die Liebe zur Geometrie" or "The Love of Geometry".
+After cracking the first panel and learning the artist's name, I searched online and found [this 2025 book](https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694) called "Die Liebe zur Geometrie" or "The Love of Geometry" about Urs B. Roth's works. 
+
+If this sparked your interest, you can learn more about the artist and even a bit more about this cryptogram in the book, in addition to many other works.
 
 For example, I learned from it that this piece is titled *Jali*, inspired by an [Indian architectural element of the same name!](https://en.wikipedia.org/wiki/Jali)
 
@@ -326,7 +330,7 @@ For example, I learned from it that this piece is titled *Jali*, inspired by an 
 
 This cryptogram has been sitting next to this tram stop in central Zürich for 11 years, but I've never seen anyone mention it before, and my searches online didn't bring up any articles or videos talking about it either.
 
-Please [write to me](mailto:dotekin@gmail.com) if you feel like discussing anything about this work or my write-up, especially if you've seen this cryptogram, thought about it, or solved it before!
+Please [write to me](mailto:dotekin@gmail.com) if you feel like discussing this puzzle or my write-up, especially if you've seen this cryptogram, thought about it, or solved it before!
 
 In any case, I hope this post will satisfy the curiosity of others who have seen it before and wondered like me.
 
