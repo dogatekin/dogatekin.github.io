@@ -9,6 +9,14 @@
 <h1>Blog</h1>
 
 <Post
+	title="Cracking the cryptogram in a Zürich law firm's window"
+	link="{base}/blog/zurich-cryptogram"
+	desc="A Zürich law firm's office windows display some cryptic symbols. What do they mean?"
+	tags={['Puzzles', 'Cryptography']}
+	date="06 December 2026"
+/>
+
+<Post
 	title="4-layer-deep acting"
 	link="{base}/blog/4-layer-deep-acting"
 	desc="Acting as a character who is acting as a character who is acting as a character who is acting as a character."

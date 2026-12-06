@@ -1,7 +1,7 @@
 ---
 title: Cracking the cryptogram in a Zürich law firm's window
-date: '2026-12-08'
-description: "Cracking the cryptogram I found in a Zürich law firm's office window."
+date: '2026-12-06'
+description: "A Zürich law firm's office windows display some cryptic symbols. What do they mean?"
 newTabLinks: true
 ---
 
