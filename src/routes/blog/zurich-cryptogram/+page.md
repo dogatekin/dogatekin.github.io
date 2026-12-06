@@ -191,9 +191,9 @@ To use this algorithm, we need:
 
 #### Candidate solutions
 
-This one is simple, every unique mapping from symbols to letters is a candidate solution.
+Every unique mapping from symbols to letters is a candidate solution.
 
-Note that there are 22 unique symbols on the transcribed panel but most languages have more letters than that, so any candidate solution will have some unused letters.
+Note that there are 22 unique symbols on the transcribed panel but most languages have more letters than that, so any candidate solution will have some unused letters. For English, we can visualize candidate solutions like this:
 
 <CandidateKey />
 
@@ -224,7 +224,7 @@ And here is how a better candidate closer to the true solution (THE TRAM IS HERE
 
 <ScoringDemo />
 
-Note that spaces also count as characters when checking quadgrams, this lets us capture popular word starts and word endings, in addition to common small words.
+Note that spaces also count as characters when checking quadgrams, this lets us capture popular word beginnings and endings, in addition to common small words.
 
 The mathematical details of why all the scores are negative are out of the scope of this post. The important takeaway is that common quadgrams get better scores and rare ones are penalized!
 
@@ -242,7 +242,7 @@ Note that due to the way our quadgram scoring works, even good candidate solutio
 
 You'll notice that each attempt converges to a separate solution, often around a similar score range. The lucky outputs look like almost readable text, but definitely not actual German.
 
-Even though this attempt didn't lead to a solution, it can still lead us in the right direction! Did you notice suffixes like `-orum`, `-us`, and `-as` in many of the runs or a general Latin language vibe? Maybe this is a sign to change the language?
+Even though this attempt didn't lead to a solution, it can still lead us in the right direction! Did you notice suffixes like `-orum`, `-us`, and `-as` in many of the runs or the general look and feel of a Latin text? Maybe this is a sign to change the language?
 
 ### Attempt 2: Latin
 
@@ -288,9 +288,9 @@ Here are some things we can learn from it:
 
 The other panels can be solved in the same way, and as indicated by the colophon, they turn out to be an encrypted version of a part of [Metamorphoseon I](https://www.thelatinlibrary.com/ovid/ovid.met1.shtml).
  
-Specifically, they contain the passages on the four ages from verses 89 to 150, starting with "Aurea prima sata est aetas, quae vindice nullo," on panel 6 and ending with "ultima caelestum terras Astraea reliquit." on panel 2.
+Specifically, they contain the passages on the four ages from verses 89 to 150, starting with *"Aurea prima sata est aetas, quae vindice nullo,"* on panel 6 and ending with *"ultima caelestum terras Astraea reliquit."* on panel 2.
 
-Decrypting these panels allows us to answer one of the initial mysteries: the vertical bars on panels 2-6 generally indicate verse endings, since one verse of the poem doesn't always fit on one line on the panels. One additional vertical bar is used in panel 3 in the middle of a verse to emphasize the transition from the Bronze Age to the Iron Age.
+Decrypting these panels allows us to answer one of the initial mysteries: the vertical bars on panels 2-6 indicate verse endings, since one verse of the poem doesn't always fit on one line on the panels. One additional vertical bar is used in panel 3 in the middle of a verse to emphasize the transition from the Bronze Age to the Iron Age.
 
 It is a mostly accurate encryption of the text, although it does have a handful of deviations that are possible typos. For example: a vertical bar is missing at the end of verse 145, a couple of words are missing a letter, and a couple of uppercase I characters got swapped with lowercase l characters.
 
