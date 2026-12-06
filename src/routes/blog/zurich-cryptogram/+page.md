@@ -2,6 +2,7 @@
 title: Cracking a cryptogram I found in Zürich
 date: '2026-12-08'
 description: "Cracking a cryptogram I found in an office window next to a Zürich tram stop."
+newTabLinks: true
 ---
 
 <script>
