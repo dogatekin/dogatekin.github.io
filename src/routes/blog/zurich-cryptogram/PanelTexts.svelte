@@ -130,9 +130,14 @@ terras Astraea reliquit. |` },
 		container-type: inline-size;
 	}
 
-	/* The plaque look of the inscription and the annealers. */
+	/* The plaque look of the inscription and the annealers.
+	   Sizes are in cqi (hundredths of the slide's width). Browsers too old for that (Safari
+	   before 16, Firefox before 110) use the line before each one instead: the same size worked
+	   out from the window width, as a slide is 88% of the article, which is at most 720px and
+	   otherwise 95% of the window. */
 	.text {
 		box-sizing: border-box;
+		padding: min(31.7px, 4.18vw) min(34.9px, 4.6vw);
 		padding: 5cqi 5.5cqi;
 		border-radius: 6px;
 		background: #d3e2c9;
@@ -141,6 +146,7 @@ terras Astraea reliquit. |` },
 			inset 0 0 0 9px rgba(26, 31, 28, 0.45);
 		color: #1a1f1c;
 		font-family: 'Trajan Pro', Cinzel, 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+		font-size: min(18.4px, 2.42vw);
 		font-size: 2.9cqi;
 		line-height: 1.75;
 		letter-spacing: 0.08em;
@@ -170,9 +176,12 @@ terras Astraea reliquit. |` },
 			flex-basis: 94%;
 		}
 
-		/* Tighter on phones, so the letters can be a little bigger. */
+		/* Tighter on phones, so the letters can be a little bigger. (The fallbacks: a slide is
+		   94% of the article here, which is 95% of the window.) */
 		.text {
+			padding: 4.47vw 3.57vw;
 			padding: 5cqi 4cqi;
+			font-size: 2.86vw;
 			font-size: 3.2cqi;
 			letter-spacing: 0.04em;
 			box-shadow:
