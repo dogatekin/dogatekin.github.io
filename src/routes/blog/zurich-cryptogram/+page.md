@@ -308,7 +308,7 @@ I also added an option to "flip" to the inside view of the symbols (which also c
 
 It turns out there is a system to how the substitution of letters to symbols was made, and it's even clearer to see from the inside view.
 
-As we go alphabetically through the [ISO basic Latin alphabet](https://en.wikipedia.org/wiki/ISO_basic_Latin_alphabet), the first letters all have the vertical line at corner D, the next set of letters at corner C, then A, then B. If you are looking at the inside view, it goes C→D→B→A instead.
+As we go alphabetically through the [ISO basic Latin alphabet](https://en.wikipedia.org/wiki/ISO_basic_Latin_alphabet), the first letters all have the thick line at corner D, the next set of letters at corner C, then A, then B. If you are looking at the inside view, it goes C→D→B→A instead.
 
 Within a corner group, we can see the letters are sorted by (right height, left height) pairs from the outside, or by (left height, right height) pairs from the inside.
 
@@ -322,7 +322,7 @@ Knowing this system, we are also able to figure out how the letters that don't a
 
 After cracking the first panel and learning the artist's name, I searched online and found [this 2025 book](https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694) called "Die Liebe zur Geometrie" or "The Love of Geometry" about Urs B. Roth's works. 
 
-If this sparked your interest, you can learn more about the artist and even a bit more about this cryptogram in the book, in addition to many other works.
+If this sparked your interest, you can learn more about the artist and even a bit more about this cryptogram in the book, along with many of his other works.
 
 For example, I learned from it that this piece is titled *Jali*, inspired by an [Indian architectural element of the same name!](https://en.wikipedia.org/wiki/Jali)
 
