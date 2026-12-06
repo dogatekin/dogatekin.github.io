@@ -320,7 +320,7 @@ Knowing this system, we are also able to figure out how the letters that don't a
 
 If this sparked your interest, you can learn more about this work and its artist in [this 2025 book](https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694) called "Die Liebe zur Geometrie" or "The Love of Geometry".
 
-For example, I learned from it that this piece is titled *Jali*, inspired by an [Indian architectural element of the same name](https://en.wikipedia.org/wiki/Jali)!
+For example, I learned from it that this piece is titled *Jali*, inspired by an [Indian architectural element of the same name!](https://en.wikipedia.org/wiki/Jali)
 
 ## Closing thoughts
 
