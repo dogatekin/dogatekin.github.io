@@ -2,6 +2,7 @@
 	import Navbar from '$lib/Navbar.svelte';
 	import Menu from '$lib/Menu.svelte';
 	import A from '$lib/A.svelte';
+	import '@fortawesome/fontawesome-free/css/all.min.css';
 	import '../app.css';
 	
 	let { children } = $props();

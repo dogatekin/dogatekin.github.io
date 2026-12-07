@@ -26,6 +26,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"@fortawesome/fontawesome-free": "^7.3.1",
 		"matter-js": "^0.20.0",
 		"mdsvex-relative-images": "^1.0.3",
 		"p5": "^1.11.3",
